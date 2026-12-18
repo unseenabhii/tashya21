@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tashya Mushroom — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A5632',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#00210E',
+        'accent': '#FF6B00',
+        'on-accent': '#191C19',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#351000',
+        'surface': '#FFF8E1',
+        'on-surface': '#191C19',
+        'on-surface-variant': '#404941',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6FFF4',
+        'surface-container': '#EFF1EC',
+        'surface-container-high': '#E8F5E9',
+        'outline': '#717971',
+        'outline-variant': '#DCE5DA',
+        'success': '#1A5632',
+        'on-success': '#FFFFFF',
+        'warning': '#A04100',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Login Gate -->
+  <div id="admin-login-screen" class="min-h-[1024px] flex items-center justify-center p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md rounded-xl bg-surface-container-lowest border border-outline-variant p-8 shadow-lg flex flex-col gap-5">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Tashya Mushroom Admin</h1>
+          <p class="text-body-sm text-on-surface-variant">Bengaluru Storefront &amp; Farm Inventory Control</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="flex flex-col gap-4" novalidate>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-on-surface">Authorized Admin Email</span>
+          <input id="login-email" type="email" autocomplete="username" placeholder="Enter admin email" class="rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-on-surface">Password</span>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Enter admin password" class="rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <p id="login-error" class="hidden text-body-sm text-error">Access denied: Only authorized Admin accounts can sign in here.</p>
+        <button type="submit" class="w-full py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90">
+          Sign In as Admin
+        </button>
+      </form>
+      <p class="text-body-sm text-on-surface-variant text-center">Restricted to store administrators. Customers cannot access this panel.</p>
+    </div>
+  </div>
+
+  <!-- Admin App Shell -->
+  <div id="admin-app" class="hidden min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-full lg:w-64 bg-primary text-on-primary lg:min-h-[1024px] p-5 flex flex-col justify-between gap-6" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-md bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <div>
+            <p class="font-headline text-title-lg leading-none">Tashya Mushroom</p>
+            <p class="text-body-sm text-primary-container">Admin Console</p>
+          </div>
+        </div>
+
+        <nav id="admin-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto" aria-label="Admin sections">
+          <!-- Rendered by JS -->
+        </nav>
+      </div>
+
+      <button id="btn-logout" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-5 sm:p-8 flex flex-col gap-6 overflow-x-hidden">
+      <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant">
+        <div>
+          <h1 id="page-title" class="font-headline text-headline-lg text-on-surface">Dashboard</h1>
+          <p class="text-body-sm text-on-surface-variant">All updates sync immediately with the Customer Storefront.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="shop-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Shop Open</span>
+          </span>
+          <button id="btn-quick-add-product" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-accent text-on-accent font-label text-label-md hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: Dashboard -->
+      <section id="tab-dashboard" class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <p class="text-label-md text-on-surface-variant">Today&#39;s Orders</p>
+            <p id="kpi-orders" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">0</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <p class="text-label-md text-on-surface-variant">Total Revenue</p>
+            <p id="kpi-revenue" class="font-headline text-headline-lg text-primary mt-1 tabular-nums">₹0</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <p class="text-label-md text-on-surface-variant">Total Customers</p>
+            <p id="kpi-customers" class="font-headline text-headline-lg text-on-surface mt-1 tabular-nums">0</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <p class="text-label-md text-on-surface-variant">Low / Out of Stock</p>
+            <p id="kpi-lowstock" class="font-headline text-headline-lg text-error mt-1 tabular-nums">0</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <h2 class="font-headline text-title-lg text-on-surface mb-3">Recent Orders</h2>
+            <div id="dash-recent-orders" class="flex flex-col gap-2.5 text-body-md"></div>
+          </div>
+          <div class="lg:col-span-5 rounded-lg bg-surface-container-lowest border border-outline-variant p-5">
+            <h2 class="font-headline text-title-lg text-on-surface mb-3">Low Stock Alerts (≤ 10 units)</h2>
+            <div id="dash-low-stock" class="flex flex-col gap-2.5 text-body-md"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Products -->
+      <section id="tab-products" class="hidden flex flex-col gap-4">
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant text-label-md text-on-surface-variant">
+              <tr>
+                <th class="p-3.5">Product</th>
+                <th class="p-3.5">Category</th>
+                <th class="p-3.5">Price / MRP</th>
+                <th class="p-3.5">Stock</th>
+                <th class="p-3.5">Available</th>
+                <th class="p-3.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody" class="divide-y divide-outline-variant text-body-md"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: Orders -->
+      <section id="tab-orders" class="hidden flex flex-col gap-4">
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant text-label-md text-on-surface-variant">
+              <tr>
+                <th class="p-3.5">Order ID</th>
+                <th class="p-3.5">Customer</th>
+                <th class="p-3.5">Total</th>
+                <th class="p-3.5">Status</th>
+                <th class="p-3.5 text-right">Bill</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-outline-variant text-body-md"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: Coupons -->
+      <section id="tab-coupons" class="hidden flex flex-col gap-5">
+        <form id="coupon-form" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Code</span>
+            <input id="c-code" type="text" placeholder="MONSOON15" class="rounded-md border border-outline-variant px-3 py-2 text-body-md uppercase">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Type</span>
+            <select id="c-type" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+              <option value="percent">% Off</option>
+              <option value="flat">Flat ₹ Off</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Value</span>
+            <input id="c-val" type="number" min="1" placeholder="15" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Min Order (₹)</span>
+            <input id="c-min" type="number" min="0" value="0" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <button type="submit" class="py-2.5 px-4 rounded-md bg-primary text-on-primary font-label text-label-md">Create Coupon</button>
+        </form>
+        <div id="admin-coupons-list" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 5: Banners -->
+      <section id="tab-banners" class="hidden">
+        <form id="banner-form" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-6 max-w-2xl flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Hero Banner Headline</span>
+            <input id="b-hero" type="text" class="rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Offer Banner Text</span>
+            <input id="b-offer" type="text" class="rounded-md border border-outline-variant px-3.5 py-2.5 text-body-md">
+          </label>
+          <button type="submit" class="self-start px-5 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg">Save Banners</button>
+        </form>
+      </section>
+
+      <!-- TAB 6: Customers -->
+      <section id="tab-customers" class="hidden">
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant text-label-md text-on-surface-variant">
+              <tr>
+                <th class="p-3.5">Customer Name</th>
+                <th class="p-3.5">Phone</th>
+                <th class="p-3.5">Orders</th>
+                <th class="p-3.5">Total Spent</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers-tbody" class="divide-y divide-outline-variant text-body-md"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 7: Settings -->
+      <section id="tab-settings" class="hidden">
+        <form id="settings-form" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-6 max-w-xl flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Store Location / City</span>
+            <input id="s-location" type="text" placeholder="e.g. Bengaluru" class="rounded-md border border-outline-variant px-3.5 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Store Full Address</span>
+            <input id="s-address" type="text" placeholder="Plot 14, Green Valley Agro Park, Bengaluru 560001" class="rounded-md border border-outline-variant px-3.5 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Delivery Fee (₹)</span>
+            <input id="s-delivery" type="number" min="0" class="rounded-md border border-outline-variant px-3.5 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Free Delivery Above (₹)</span>
+            <input id="s-free" type="number" min="0" class="rounded-md border border-outline-variant px-3.5 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md">Delivery Pincodes</span>
+            <input id="s-pincodes" type="text" class="rounded-md border border-outline-variant px-3.5 py-2 text-body-md">
+          </label>
+          <div class="rounded-md bg-primary-container/40 border border-outline-variant p-3.5 flex flex-col gap-3">
+            <span class="text-label-md text-primary font-semibold">Receivable Payment Account &amp; Keys (Razorpay + Firebase OTP)</span>
+            <label class="flex flex-col gap-1">
+              <span class="text-label-md">Account / Merchant Name</span>
+              <input id="s-merchant-name" type="text" placeholder="Tashya Mushroom Farms" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-md">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="text-label-md">Receivable UPI ID *</span>
+                <input id="s-upi-id" type="text" placeholder="tashyamushroom@okaxis" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-md font-mono">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-md">GPay / PhonePe Number</span>
+                <input id="s-merchant-phone" type="text" placeholder="+91 98765 43210" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-md tabular-nums">
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="text-label-md">Razorpay Key ID (Optional)</span>
+                <input id="s-razorpay-key" type="text" placeholder="rzp_live_xxxx (Blank = Demo Pay)" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-sm font-mono">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-md">Firebase Web API Key (Optional)</span>
+                <input id="s-firebase-key" type="text" placeholder="AIzaSy... (Blank = Demo OTP 123456)" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-sm font-mono">
+              </label>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col gap-2">
+            <span class="text-label-md text-on-surface">Accepted Payment Methods</span>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input id="s-pay-upi" type="checkbox" checked class="rounded text-primary"><span class="text-body-md">Pay Online (Razorpay — UPI / Card)</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="s-pay-cod" type="checkbox" checked class="rounded text-primary"><span class="text-body-md">Cash On Delivery (COD)</span></label>
+            </div>
+          </div>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input id="s-open" type="checkbox" class="rounded text-primary focus:ring-primary">
+            <span class="text-label-lg">Shop Open for Orders</span>
+          </label>
+          <button type="submit" class="self-start px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Save Settings</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="prod-edit-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Edit Product">
+    <form id="prod-edit-form" class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-6 border border-outline-variant shadow-xl flex flex-col gap-4 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between">
+        <h3 id="prod-modal-title" class="font-headline text-headline-md text-on-surface">Add / Edit Product</h3>
+        <button id="btn-close-prod-edit" type="button" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="pe-id" type="hidden">
+      <label class="flex flex-col gap-1">
+        <span class="text-label-md">Product Name *</span>
+        <input id="pe-name" type="text" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Category</span>
+          <select id="pe-cat" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+            <option>Oyster Mushroom</option>
+            <option>Button Mushroom</option>
+            <option>Milky Mushroom</option>
+            <option>Dried Mushroom</option>
+            <option>Mushroom Pickle</option>
+            <option>Mushroom Powder</option>
+            <option>Combo Packs</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Weight</span>
+          <select id="pe-weight" class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+            <option>250g</option>
+            <option>500g</option>
+            <option>1kg</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Price (₹)</span>
+          <input id="pe-price" type="number" min="1" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">MRP (₹)</span>
+          <input id="pe-mrp" type="number" min="1" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md">Stock</span>
+          <input id="pe-stock" type="number" min="0" required class="rounded-md border border-outline-variant px-3 py-2 text-body-md">
+        </label>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-label-md">Product Image (Upload or Select Preset)</span>
+        <div class="flex items-center gap-3">
+          <img id="pe-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrCSNkWcdMgEYeJiJoiLcFUK6pg7RwzbI7t3A60BWblnd7Jq8vYjvkzHE1JIn-y0bN5bMG0S5OZF2ciDHuU7msa8o4qFPiu8-z3MkhanD5rCVog8LEaHOMkjrcQy3AwpGnRN_WJkbxm2u-NAEAPrUtQaycHy0PkWxtbpo6kiXSkI9sSgTL_2Gt3swxqBVtcvzy3o09pDRIEhmsDQg86jT5zQK2SLgqE1xB97nm3v-jnTI3q2kd7m" alt="Preview" class="w-14 h-14 rounded-md object-cover border border-outline-variant">
+          <input id="pe-file" type="file" accept="image/*" class="text-body-sm flex-1">
+        </div>
+        <select id="pe-preset-img" class="rounded-md border border-outline-variant px-3 py-2 text-body-sm">
+          <option value="../../images/prod_oyster.jpg">Preset: Pearl Oyster</option>
+          <option value="../../images/prod_button.jpg">Preset: White Button</option>
+          <option value="../../images/prod_milky.jpg">Preset: Milky Mushroom</option>
+          <option value="../../images/prod_shiitake.jpg">Preset: Shiitake</option>
+          <option value="../../images/prod_dried.jpg">Preset: Sun-Dried Jar</option>
+          <option value="../../images/prod_pickle.jpg">Preset: Mushroom Pickle</option>
+          <option value="../../images/prod_powder.jpg">Preset: Super Powder</option>
+          <option value="../../images/prod_combo.jpg">Preset: Combo Box</option>
+        </select>
+      </div>
+      <label class="flex items-center gap-2">
+        <input id="pe-avail" type="checkbox" checked class="rounded text-primary">
+        <span class="text-label-md">Available for Customers</span>
+      </label>
+      <button type="submit" class="w-full py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg">Save Product</button>
+    </form>
+  </div>
+
+  <!-- Bill Preview Modal -->
+  <div id="bill-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Order Bill">
+    <div class="bg-surface-container-lowest rounded-xl max-w-md w-full p-6 border border-outline-variant shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h3 class="font-headline text-title-lg text-on-surface">Tax Invoice / Bill</h3>
+        <button id="btn-close-bill" type="button" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="bill-content" class="text-body-md flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="admin-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-on-surface text-surface-container-lowest font-label text-label-md shadow-lg"></div>
+
+  <script data-stitch-original-script="633d9057a48cf2ad===../../images/prod_oyster.jpg|||50d8114226e8ecfb===../../images/prod_button.jpg|||fa281dca419f76d8===../../images/prod_milky.jpg|||a48f5bec96606b9d===../../images/prod_shiitake.jpg|||aa9cbdf1d319ce8c===../../images/prod_combo.jpg|||15487e0e0dbda0ae===../../images/prod_pickle.jpg|||633d9057a48cf2ad===../../images/prod_oyster.jpg">
+    (function () {
+      'use strict';
+
+      const memStore = {};
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return memStore[key] !== undefined ? memStore[key] : fallback;
+        }
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      const DEFAULT_PRODUCTS = [
+        { id: 'p1', name: 'Fresh Pearl Oyster Mushroom', category: 'Oyster Mushroom', weight: '250g', price: 120, mrp: 150, rating: 4.9, stock: 28, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCSNkWcdMgEYeJiJoiLcFUK6pg7RwzbI7t3A60BWblnd7Jq8vYjvkzHE1JIn-y0bN5bMG0S5OZF2ciDHuU7msa8o4qFPiu8-z3MkhanD5rCVog8LEaHOMkjrcQy3AwpGnRN_WJkbxm2u-NAEAPrUtQaycHy0PkWxtbpo6kiXSkI9sSgTL_2Gt3swxqBVtcvzy3o09pDRIEhmsDQg86jT5zQK2SLgqE1xB97nm3v-jnTI3q2kd7m', desc: 'Delicate pearl oyster clusters.', nutrition: 'Protein 3.3g' },
+        { id: 'p2', name: 'Organic White Button Mushroom', category: 'Button Mushroom', weight: '250g', price: 95, mrp: 120, rating: 4.8, stock: 45, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDXzZQmWPdXcRoRna2bNIE_xqNVKa1ocpxgkUQvxFo-3DExB1xshIzM5s0HbSxJlZqMl3AqnidZuTsX9MAQySgei1IDAzZI2Ug7_y80zwJfOxZSTGNzZ0EiB4wCgrL1FcM2Y4tUcvkoWOv75e9cGUMJ-1RLhAAnVVfYM5VsTXkgCIMwBURy9O--qq-vtMA7zQ9ydO6QSKsH_0RI2h3Xl6PgcfiWzng-xotL5adknjqZjC9tC6KL', desc: 'Crisp white button mushrooms.', nutrition: 'Protein 3.1g' },
+        { id: 'p3', name: 'Farm Fresh Milky Mushroom', category: 'Milky Mushroom', weight: '500g', price: 185, mrp: 220, rating: 4.8, stock: 19, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBaIPv1utSSiKyVsf5XUbdj9pP52aRxjWkIJr7zlHxafTxzEtstfPf7MopSfIAd4CNLtO1x-e-paLlwRPz4HpTvAL0LvT3tbRJzCZzHGS_lhJjfpkg_pFkQjeWPbzkihzkAI8M2aCadkuqz59zkc6sQfawIdPuk9CclIyNCKs0zW806vuqtavkETKoBFPSlKAQxeWjF-YR7jnPlwdpfscE28r6Rl0inSXHwBM1gbpztEUvGz_I', desc: 'Meaty tropical milky mushrooms.', nutrition: 'Protein 3.8g' },
+        { id: 'p4', name: 'Forest Shiitake Fresh Pack', category: 'Oyster Mushroom', weight: '250g', price: 240, mrp: 290, rating: 4.9, stock: 12, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBFOP0JdVLK25FM94boiUyRUR1z_SyQPOUr6j8AsIoz-wJlHtBAGMY49PUKPOPYGTZsmIavM6r4CReKSQP165li0n-RHV9Er0Ec52iGmVvfLP0eaJzTkRwRe6eT_oTYSdUVpQkUZG80UtFVXzjANHkRCK0AYZoAb6sgDEcJ7JZutLFpdIb8qn-KmE5-qy_bOTn2ESkffaXmtshNrmdqD143kmCD7nbjTInakd9Ux822jltRpwhVinWs', desc: 'Rich umami shiitake caps.', nutrition: 'Protein 2.2g' },
+        { id: 'p10', name: 'Weekly Family Harvest Combo', category: 'Combo Packs', weight: '1kg', price: 399, mrp: 499, rating: 4.9, stock: 14, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAknHeZDG59nnprvF1cPVuKuh_81Hp9c1MPKvTohZtFzXnIZQtZ0KHlfaOnXQ2_oHi89RHCCQTFaPdaUAwElHjBjxCzw8DOp5N0z-O8k1kMBusJPsO8V1_1Se8YayX5jzrEJGIDsi2rX-ZnLb8A2bMLQF300k3-IJ7STOaBGCirqA8HJrfervfGdjEsuvPV4NGo9BirGjFlTTu8R1Ys4MmvQnUmut7c-BowzMoj6u9HQuRPo7E', desc: '3 Fresh Varieties.', nutrition: 'Save ₹100' },
+        { id: 'p12', name: 'Garlic Herb Mushroom Pickle', category: 'Mushroom Pickle', weight: '250g', price: 225, mrp: 270, rating: 4.8, stock: 0, available: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB5g3ToR0YJXPuWKa7nY-4Zpmr3gLZ3QqlEP0r8nfTsHzjeRqOlnw_w_Ag8x9tf9rTlWm_BiRq3eRsQkh1sKKdFmLMm0RgmOkuUnG6AX1R53yD_tD8ljACtY1jrchQwHvnaUQgOLPGxecSO_5u49SE_qyhwKUgeiva9HI8hSeeqr8hJ9SSJsZrmwcd0zEX_zd5upeHvNOvr40ZUEXGU4guGe0qtl4GcSENC9L0ccJ-dg9JLBeA', desc: 'Small-batch pickle.', nutrition: 'Zero Preservatives' }
+      ];
+
+      const DEFAULT_ORDERS = [
+        { id: 'TM-48210', customerName: 'Ananya Rao', phone: '9876543210', address: 'Indiranagar, Bengaluru 560038', slot: 'Today (Within 60 Mins)', payment: 'Razorpay (Demo Paid)', items: [{ name: 'Fresh Pearl Oyster Mushroom', weight: '250g', qty: 2, price: 120 }], total: 280, status: 'Order Placed', createdAt: 'Today, 09:15 AM' },
+        { id: 'TM-48211', customerName: 'Karthik Menon', phone: '9845011223', address: 'Koramangala, Bengaluru 560034', slot: 'Today (Within 60 Mins)', payment: 'COD', items: [{ name: 'Weekly Family Harvest Combo', weight: '1kg', qty: 1, price: 399 }], total: 409, status: 'Accepted', createdAt: 'Today, 10:02 AM' }
+      ];
+
+      const DEFAULT_COUPONS = [
+        { code: 'MUSH20', type: 'percent', value: 20, minOrder: 0, active: true, expiry: '2026-12-31' },
+        { code: 'FIRST10', type: 'percent', value: 10, minOrder: 0, active: true, expiry: '2026-12-31' },
+        { code: 'FRESH50', type: 'flat', value: 50, minOrder: 499, active: true, expiry: '2026-12-31' }
+      ];
+
+      const DEFAULT_SETTINGS = { locationName: 'Bengaluru', storeAddress: 'Plot 14, Green Valley Agro Park, Bengaluru 560001', deliveryFee: 30, freeDeliveryAbove: 499, packingFee: 10, pincodes: '560001, 560034, 560038, 560066', merchantName: 'Tashya Mushroom Farms', merchantUpi: 'tashyamushroom@okaxis', merchantPhone: '+91 98765 43210', razorpayKeyId: '', firebaseApiKey: '', payUpi: true, payCod: true, shopOpen: true };
+      const DEFAULT_BANNERS = { heroTitle: 'Farm Fresh Mushrooms, Harvested Today — Delivered in 60 Mins', offerTitle: 'FLAT 20% OFF — Use Code MUSH20' };
+
+      if (!safeGet('fm_products', null)) safeSet('fm_products', DEFAULT_PRODUCTS);
+      if (!safeGet('fm_orders', null) || safeGet('fm_orders', []).length === 0) safeSet('fm_orders', DEFAULT_ORDERS);
+      if (!safeGet('fm_coupons', null)) safeSet('fm_coupons', DEFAULT_COUPONS);
+      if (!safeGet('fm_settings', null)) safeSet('fm_settings', DEFAULT_SETTINGS);
+      if (!safeGet('fm_banners', null)) safeSet('fm_banners', DEFAULT_BANNERS);
+
+      const TABS = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+        { id: 'products', label: 'Products', icon: 'inventory_2' },
+        { id: 'orders', label: 'Orders', icon: 'receipt_long' },
+        { id: 'coupons', label: 'Coupons', icon: 'local_offer' },
+        { id: 'banners', label: 'Banners', icon: 'campaign' },
+        { id: 'customers', label: 'Customers', icon: 'group' },
+        { id: 'settings', label: 'Settings', icon: 'settings' }
+      ];
+
+      let activeTab = 'dashboard';
+      let uploadedImgData = '';
+
+      function toast(msg) {
+        const el = document.getElementById('admin-toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window._admToast);
+        window._admToast = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function renderNav() {
+        const nav = document.getElementById('admin-nav');
+        nav.innerHTML = TABS.map(t => {
+          const active = t.id === activeTab;
+          return `<button type="button" data-tab="${t.id}" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-md font-label text-label-md whitespace-nowrap transition-colors duration-state-change ${active ? 'bg-accent text-on-accent' : 'text-primary-container hover:bg-surface-container-lowest/10'}">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">${t.icon}</span>
+            <span>${t.label}</span>
+          </button>`;
+        }).join('');
+        nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+          activeTab = b.getAttribute('data-tab');
+          switchTab();
+        }));
+      }
+
+      function switchTab() {
+        renderNav();
+        const tObj = TABS.find(x => x.id === activeTab);
+        document.getElementById('page-title').textContent = tObj ? tObj.label : 'Dashboard';
+        TABS.forEach(t => {
+          document.getElementById('tab-' + t.id).classList.toggle('hidden', t.id !== activeTab);
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        const products = safeGet('fm_products', DEFAULT_PRODUCTS);
+        const orders = safeGet('fm_orders', DEFAULT_ORDERS);
+        const coupons = safeGet('fm_coupons', DEFAULT_COUPONS);
+        const settings = safeGet('fm_settings', DEFAULT_SETTINGS);
+        const banners = safeGet('fm_banners', DEFAULT_BANNERS);
+
+        // Status pill
+        const pill = document.getElementById('shop-status-pill');
+        pill.innerHTML = settings.shopOpen
+          ? '<span class="w-2 h-2 rounded-full bg-success"></span><span>Shop Open</span>'
+          : '<span class="w-2 h-2 rounded-full bg-error"></span><span>Shop Closed</span>';
+
+        // KPIs
+        const revenue = orders.filter(o => o.status !== 'Rejected' && o.status !== 'Cancelled').reduce((s, o) => s + Number(o.total || 0), 0);
+        const uniquePhones = new Set(orders.map(o => o.phone));
+        const lowStock = products.filter(p => Number(p.stock) <= 10 || !p.available);
+
+        document.getElementById('kpi-orders').textContent = orders.length;
+        document.getElementById('kpi-revenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
+        document.getElementById('kpi-customers').textContent = uniquePhones.size;
+        document.getElementById('kpi-lowstock').textContent = lowStock.length;
+
+        document.getElementById('dash-recent-orders').innerHTML = orders.slice(0, 5).map(o => `
+          <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low">
+            <div>
+              <p class="font-title text-title-md">${o.id} • ${o.customerName}</p>
+              <p class="text-body-sm text-on-surface-variant">${o.createdAt} • ${o.payment}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-title text-title-md text-primary tabular-nums">₹${o.total}</p>
+              <p class="text-label-md ${o.status === 'Rejected' ? 'text-error' : 'text-on-surface-variant'}">${o.status}</p>
+            </div>
+          </div>
+        `).join('') || '<p class="text-on-surface-variant">No orders yet.</p>';
+
+        document.getElementById('dash-low-stock').innerHTML = lowStock.map(p => `
+          <div class="flex items-center justify-between p-3 rounded-md bg-error-container/40">
+            <span class="font-medium">${p.name}</span>
+            <span class="font-label text-label-md text-error tabular-nums">${p.stock} left</span>
+          </div>
+        `).join('') || '<p class="text-primary">All products are well stocked!</p>';
+
+        // Products table
+        document.getElementById('admin-products-tbody').innerHTML = products.map(p => `
+          <tr>
+            <td class="p-3.5 flex items-center gap-3">
+              <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-md object-cover">
+              <div>
+                <p class="font-title text-title-md">${p.name}</p>
+                <p class="text-body-sm text-on-surface-variant">${p.weight}</p>
+              </div>
+            </td>
+            <td class="p-3.5 text-on-surface-variant">${p.category}</td>
+            <td class="p-3.5 tabular-nums font-medium">₹${p.price} <span class="text-body-sm text-on-surface-variant line-through">₹${p.mrp}</span></td>
+            <td class="p-3.5 tabular-nums ${Number(p.stock) === 0 ? 'text-error font-semibold' : ''}">${p.stock}</td>
+            <td class="p-3.5">
+              <button type="button" data-toggle-avail="${p.id}" class="px-2.5 py-1 rounded-full text-label-md ${p.available ? 'bg-primary-container text-primary' : 'bg-error-container text-error'}">
+                ${p.available ? 'ON' : 'OFF'}
+              </button>
+            </td>
+            <td class="p-3.5 text-right space-x-2">
+              <button type="button" data-edit-prod="${p.id}" class="text-primary font-label text-label-md hover:underline">Edit</button>
+              <button type="button" data-del-prod="${p.id}" class="text-error font-label text-label-md hover:underline">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('[data-toggle-avail]').forEach(b => b.addEventListener('click', () => {
+          const list = safeGet('fm_products', DEFAULT_PRODUCTS);
+          const item = list.find(x => x.id === b.getAttribute('data-toggle-avail'));
+          if (item) { item.available = !item.available; safeSet('fm_products', list); renderAll(); toast('Availability updated'); }
+        }));
+        document.querySelectorAll('[data-edit-prod]').forEach(b => b.addEventListener('click', () => openProdModal(b.getAttribute('data-edit-prod'))));
+        document.querySelectorAll('[data-del-prod]').forEach(b => b.addEventListener('click', () => {
+          const list = safeGet('fm_products', DEFAULT_PRODUCTS).filter(x => x.id !== b.getAttribute('data-del-prod'));
+          safeSet('fm_products', list);
+          renderAll();
+          toast('Product deleted');
+        }));
+
+        // Orders table
+        const statuses = ['Order Placed', 'Accepted', 'Packing', 'Out for Delivery', 'Delivered', 'Rejected'];
+        document.getElementById('admin-orders-tbody').innerHTML = orders.map(o => `
+          <tr>
+            <td class="p-3.5 font-mono text-mono-md text-primary">${o.id}</td>
+            <td class="p-3.5">
+              <p class="font-medium">${o.customerName}</p>
+              <p class="text-body-sm text-on-surface-variant">${o.phone} • ${o.payment}</p>
+            </td>
+            <td class="p-3.5 font-title text-title-md tabular-nums">₹${o.total}</td>
+            <td class="p-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select data-order-status="${o.id}" class="rounded-md border border-outline-variant px-2.5 py-1 text-body-sm">
+                  ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                ${o.status === 'Order Placed' ? `
+                  <button type="button" data-accept-order="${o.id}" class="px-2.5 py-1 rounded-md bg-primary text-on-primary text-label-md">Accept</button>
+                  <button type="button" data-reject-order="${o.id}" class="px-2.5 py-1 rounded-md bg-error text-on-error text-label-md">Reject</button>
+                ` : ''}
+              </div>
+            </td>
+            <td class="p-3.5 text-right">
+              <button type="button" data-view-bill="${o.id}" class="px-3 py-1 rounded-md bg-primary-container text-primary font-label text-label-md">View Bill</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('[data-order-status]').forEach(sel => sel.addEventListener('change', () => {
+          const list = safeGet('fm_orders', DEFAULT_ORDERS);
+          const ord = list.find(x => x.id === sel.getAttribute('data-order-status'));
+          if (ord) { ord.status = sel.value; safeSet('fm_orders', list); renderAll(); toast(`Order ${ord.id} → ${ord.status}`); }
+        }));
+
+        document.querySelectorAll('[data-accept-order]').forEach(btn => btn.addEventListener('click', () => {
+          const list = safeGet('fm_orders', DEFAULT_ORDERS);
+          const ord = list.find(x => x.id === btn.getAttribute('data-accept-order'));
+          if (ord) { ord.status = 'Accepted'; safeSet('fm_orders', list); renderAll(); toast(`Order ${ord.id} Accepted!`); }
+        }));
+
+        document.querySelectorAll('[data-reject-order]').forEach(btn => btn.addEventListener('click', () => {
+          const list = safeGet('fm_orders', DEFAULT_ORDERS);
+          const ord = list.find(x => x.id === btn.getAttribute('data-reject-order'));
+          if (ord) { ord.status = 'Rejected'; safeSet('fm_orders', list); renderAll(); toast(`Order ${ord.id} Rejected`); }
+        }));
+
+        document.querySelectorAll('[data-view-bill]').forEach(btn => btn.addEventListener('click', () => {
+          const ord = safeGet('fm_orders', DEFAULT_ORDERS).find(x => x.id === btn.getAttribute('data-view-bill'));
+          if (!ord) return;
+          document.getElementById('bill-content').innerHTML = `
+            <p><strong>Order ID:</strong> <span class="font-mono">${ord.id}</span></p>
+            <p><strong>Customer:</strong> ${ord.customerName} (${ord.phone})</p>
+            <p><strong>Address:</strong> ${ord.address}</p>
+            <p><strong>Payment:</strong> ${ord.payment} • <strong>Slot:</strong> ${ord.slot}</p>
+            <hr class="border-outline-variant my-2">
+            ${(ord.items || []).map(i => `<div class="flex justify-between"><span>${i.name} (${i.weight}) × ${i.qty}</span><span class="tabular-nums">₹${i.price * i.qty}</span></div>`).join('')}
+            <hr class="border-outline-variant my-2">
+            <div class="flex justify-between font-headline text-title-lg text-primary"><span>Total Paid</span><span class="tabular-nums">₹${ord.total}</span></div>
+          `;
+          document.getElementById('bill-modal').classList.remove('hidden');
+        }));
+
+        // Coupons
+        document.getElementById('admin-coupons-list').innerHTML = coupons.map((c, idx) => `
+          <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-title-lg text-primary">${c.code}</span>
+              <button type="button" data-toggle-coupon="${idx}" class="px-2.5 py-0.5 rounded-full text-label-md ${c.active ? 'bg-primary-container text-primary' : 'bg-surface-container text-on-surface-variant'}">${c.active ? 'Active' : 'Inactive'}</button>
+            </div>
+            <p class="text-body-sm text-on-surface-variant">${c.type === 'percent' ? c.value + '% off' : '₹' + c.value + ' flat off'} • Min ₹${c.minOrder || 0}</p>
+            <button type="button" data-del-coupon="${idx}" class="self-start text-error text-label-md hover:underline">Delete</button>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-toggle-coupon]').forEach(b => b.addEventListener('click', () => {
+          const list = safeGet('fm_coupons', DEFAULT_COUPONS);
+          const idx = Number(b.getAttribute('data-toggle-coupon'));
+          list[idx].active = !list[idx].active;
+          safeSet('fm_coupons', list);
+          renderAll();
+        }));
+        document.querySelectorAll('[data-del-coupon]').forEach(b => b.addEventListener('click', () => {
+          const list = safeGet('fm_coupons', DEFAULT_COUPONS);
+          list.splice(Number(b.getAttribute('data-del-coupon')), 1);
+          safeSet('fm_coupons', list);
+          renderAll();
+        }));
+
+        // Customers
+        const custMap = {};
+        orders.forEach(o => {
+          if (!custMap[o.phone]) custMap[o.phone] = { name: o.customerName, phone: o.phone, count: 0, spent: 0 };
+          custMap[o.phone].count += 1;
+          custMap[o.phone].spent += Number(o.total || 0);
+        });
+        document.getElementById('admin-customers-tbody').innerHTML = Object.values(custMap).map(c => `
+          <tr>
+            <td class="p-3.5 font-medium">${c.name}</td>
+            <td class="p-3.5 tabular-nums">${c.phone}</td>
+            <td class="p-3.5 tabular-nums">${c.count}</td>
+            <td class="p-3.5 tabular-nums font-medium text-primary">₹${c.spent}</td>
+          </tr>
+        `).join('');
+
+        // Banners & Settings inputs
+        document.getElementById('b-hero').value = banners.heroTitle;
+        document.getElementById('b-offer').value = banners.offerTitle;
+        document.getElementById('s-location').value = settings.locationName || 'Bengaluru';
+        document.getElementById('s-address').value = settings.storeAddress || '';
+        document.getElementById('s-delivery').value = settings.deliveryFee;
+        document.getElementById('s-free').value = settings.freeDeliveryAbove;
+        document.getElementById('s-pincodes').value = settings.pincodes;
+        document.getElementById('s-merchant-name').value = settings.merchantName || 'Tashya Mushroom Farms';
+        document.getElementById('s-upi-id').value = settings.merchantUpi || 'tashyamushroom@okaxis';
+        document.getElementById('s-merchant-phone').value = settings.merchantPhone || '+91 98765 43210';
+        document.getElementById('s-razorpay-key').value = settings.razorpayKeyId || '';
+        document.getElementById('s-firebase-key').value = settings.firebaseApiKey || '';
+        document.getElementById('s-pay-upi').checked = settings.payUpi !== false;
+        document.getElementById('s-pay-cod').checked = settings.payCod !== false;
+        document.getElementById('s-open').checked = Boolean(settings.shopOpen);
+      }
+
+      function openProdModal(prodId) {
+        const products = safeGet('fm_products', DEFAULT_PRODUCTS);
+        const p = prodId ? products.find(x => x.id === prodId) : null;
+        uploadedImgData = '';
+        document.getElementById('pe-id').value = p ? p.id : '';
+        document.getElementById('pe-name').value = p ? p.name : '';
+        document.getElementById('pe-cat').value = p ? p.category : 'Oyster Mushroom';
+        document.getElementById('pe-weight').value = p ? p.weight : '250g';
+        document.getElementById('pe-price').value = p ? p.price : 120;
+        document.getElementById('pe-mrp').value = p ? p.mrp : 150;
+        document.getElementById('pe-stock').value = p ? p.stock : 20;
+        document.getElementById('pe-avail').checked = p ? p.available : true;
+        document.getElementById('pe-preview').src = p ? p.image : 'https://lh3.googleusercontent.com/aida/ALJJyrCSNkWcdMgEYeJiJoiLcFUK6pg7RwzbI7t3A60BWblnd7Jq8vYjvkzHE1JIn-y0bN5bMG0S5OZF2ciDHuU7msa8o4qFPiu8-z3MkhanD5rCVog8LEaHOMkjrcQy3AwpGnRN_WJkbxm2u-NAEAPrUtQaycHy0PkWxtbpo6kiXSkI9sSgTL_2Gt3swxqBVtcvzy3o09pDRIEhmsDQg86jT5zQK2SLgqE1xB97nm3v-jnTI3q2kd7m';
+        document.getElementById('prod-modal-title').textContent = p ? 'Edit Product' : 'Add New Product';
+        document.getElementById('prod-edit-modal').classList.remove('hidden');
+      }
+
+      // Login
+      document.getElementById('admin-login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('login-pass').value.trim();
+        if ((email === 'admin@tashyamushroom.com' || email === 'admin@freshmush.com') && pass === 'tashya@2021') {
+          document.getElementById('admin-login-screen').classList.add('hidden');
+          document.getElementById('admin-app').classList.remove('hidden');
+          switchTab();
+        } else {
+          document.getElementById('login-error').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        document.getElementById('admin-app').classList.add('hidden');
+        document.getElementById('admin-login-screen').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-quick-add-product').addEventListener('click', () => openProdModal(null));
+      document.getElementById('btn-close-prod-edit').addEventListener('click', () => document.getElementById('prod-edit-modal').classList.add('hidden'));
+      document.getElementById('btn-close-bill').addEventListener('click', () => document.getElementById('bill-modal').classList.add('hidden'));
+
+      document.getElementById('pe-preset-img').addEventListener('change', e => {
+        uploadedImgData = '';
+        document.getElementById('pe-preview').src = e.target.value;
+      });
+
+      document.getElementById('pe-file').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          uploadedImgData = ev.target.result;
+          document.getElementById('pe-preview').src = uploadedImgData;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('prod-edit-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const list = safeGet('fm_products', DEFAULT_PRODUCTS);
+        const id = document.getElementById('pe-id').value;
+        const img = uploadedImgData || document.getElementById('pe-preset-img').value;
+        const payload = {
+          id: id || ('p' + Date.now()),
+          name: document.getElementById('pe-name').value.trim(),
+          category: document.getElementById('pe-cat').value,
+          weight: document.getElementById('pe-weight').value,
+          price: Number(document.getElementById('pe-price').value),
+          mrp: Number(document.getElementById('pe-mrp').value),
+          stock: Number(document.getElementById('pe-stock').value),
+          available: document.getElementById('pe-avail').checked,
+          rating: 4.8,
+          image: img,
+          desc: 'Farm-fresh organic mushroom harvested daily.',
+          nutrition: 'Rich in Protein & Vitamin D'
+        };
+        if (id) {
+          const idx = list.findIndex(x => x.id === id);
+          if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+        } else {
+          list.unshift(payload);
+        }
+        safeSet('fm_products', list);
+        document.getElementById('prod-edit-modal').classList.add('hidden');
+        renderAll();
+        toast('Product saved & synced to Storefront!');
+      });
+
+      document.getElementById('coupon-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const code = document.getElementById('c-code').value.trim().toUpperCase();
+        const val = Number(document.getElementById('c-val').value);
+        if (!code || !val) return;
+        const list = safeGet('fm_coupons', DEFAULT_COUPONS);
+        list.push({ code, type: document.getElementById('c-type').value, value: val, minOrder: Number(document.getElementById('c-min').value || 0), active: true, expiry: '2026-12-31' });
+        safeSet('fm_coupons', list);
+        document.getElementById('c-code').value = '';
+        renderAll();
+        toast(`Coupon ${code} created!`);
+      });
+
+      document.getElementById('banner-form').addEventListener('submit', e => {
+        e.preventDefault();
+        safeSet('fm_banners', { heroTitle: document.getElementById('b-hero').value.trim(), offerTitle: document.getElementById('b-offer').value.trim() });
+        toast('Banners updated!');
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', e => {
+        e.preventDefault();
+        safeSet('fm_settings', {
+          locationName: document.getElementById('s-location').value.trim() || 'Bengaluru',
+          storeAddress: document.getElementById('s-address').value.trim() || 'Plot 14, Green Valley Agro Park, Bengaluru 560001',
+          deliveryFee: Number(document.getElementById('s-delivery').value),
+          freeDeliveryAbove: Number(document.getElementById('s-free').value),
+          packingFee: 10,
+          pincodes: document.getElementById('s-pincodes').value.trim(),
+          merchantName: document.getElementById('s-merchant-name').value.trim() || 'Tashya Mushroom Farms',
+          merchantUpi: document.getElementById('s-upi-id').value.trim() || 'tashyamushroom@okaxis',
+          merchantPhone: document.getElementById('s-merchant-phone').value.trim() || '+91 98765 43210',
+          razorpayKeyId: document.getElementById('s-razorpay-key').value.trim(),
+          firebaseApiKey: document.getElementById('s-firebase-key').value.trim(),
+          payUpi: document.getElementById('s-pay-upi').checked,
+          payCod: document.getElementById('s-pay-cod').checked,
+          shopOpen: document.getElementById('s-open').checked
+        });
+        renderAll();
+        toast('Store, Razorpay, Firebase & location settings saved!');
+      });
+    })();
+  </script>
+
+
+</body></html>

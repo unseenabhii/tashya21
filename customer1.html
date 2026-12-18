@@ -1,0 +1,1477 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tashya Mushroom — Farm Fresh Mushrooms</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A5632',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5E9',
+        'on-primary-container': '#00210E',
+        'accent': '#FF6B00',
+        'on-accent': '#191C19',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#351000',
+        'surface': '#FFF8E1',
+        'on-surface': '#191C19',
+        'on-surface-variant': '#404941',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6FFF4',
+        'surface-container': '#EFF1EC',
+        'surface-container-high': '#E8F5E9',
+        'outline': '#717971',
+        'outline-variant': '#DCE5DA',
+        'success': '#1A5632',
+        'on-success': '#FFFFFF',
+        'warning': '#A04100',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shop Closed Banner (controlled by Admin Settings) -->
+  <div id="shop-closed-banner" class="hidden bg-error text-on-error px-4 py-2 text-center text-label-md">
+    <span>Our farm store is currently closed for harvest restocking. You can browse items and check back soon!</span>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Location -->
+      <div class="flex items-center gap-4">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary leading-none">Tashya Mushroom</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Farm Fresh Mushrooms</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container text-label-md">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">location_on</span>
+          <span id="location-label">Bengaluru • 60 Mins</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-md min-w-[200px]">
+        <label class="relative flex items-center w-full">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg">search</span>
+          <input id="search-input" type="search" placeholder="Search Oyster, Button, Pickle, Powder..." class="w-full rounded-md border border-outline-variant bg-surface-container-low pl-10 pr-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Actions: Track Order, Login, Cart -->
+      <div class="flex items-center gap-2.5">
+        <button id="btn-track-order" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          <span>Track Order</span>
+        </button>
+
+        <button id="btn-otp-login" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span id="login-btn-label">Login / OTP</span>
+        </button>
+
+        <button id="btn-open-cart" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-lg">Cart</span>
+          <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+      <div class="rounded-xl overflow-hidden bg-primary text-on-primary grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col items-start gap-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span>Harvested at 5:00 AM Today</span>
+          </span>
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-primary text-balance">
+            Farm Fresh Mushrooms, Harvested Today — Delivered in 60 Mins
+          </h1>
+          <p id="hero-subtitle" class="text-body-lg text-primary-container max-w-prose text-pretty">
+            Zero chemicals, 100% organic grow-house produce packed hygienically and delivered straight to your kitchen.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+              <span>Order Now</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button id="btn-hero-coupon" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-md bg-surface-container-lowest/15 text-on-primary font-label text-label-lg hover:bg-surface-container-lowest/25 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_offer</span>
+              <span id="hero-offer-pill">Use Code MUSH20 for 20% Off</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 h-64 sm:h-80 lg:h-full min-h-[280px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRHyTrLlDx4emHksVVJZOFrST0UdkqmHvn8vegBY0PdzMAlQS5IuXzhNyDFnuVEgKbwtoydY9lSlowGCwIwQ5WmrCxA5SSH9SSTTU0iSLhmkfdUR7oXj63wJvPq00VkbYIEA2P_WAyt2AiW5qoNzf6fMdEqvgoNKvdtPIQPA5zrAReqdMMxfH5FrsREaYooCgm2CYVsNHVSae2repmh87DgrbqtyM8SuSftprAhupgT8X0I6ZZUDPfazRu9iNN3Lc" alt="Freshly harvested oyster and button mushrooms in a rustic basket" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Offers Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-6">
+      <div class="rounded-lg bg-primary-container border border-outline-variant px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">celebration</span>
+          </span>
+          <div>
+            <p id="offer-banner-title" class="font-title text-title-md text-on-primary-container">FLAT 20% OFF — Use Code MUSH20</p>
+            <p id="offer-banner-sub" class="text-body-sm text-on-surface-variant text-balance">Plus FREE delivery on orders above ₹499 • Code FIRST10 for 10% off • FRESH50 for ₹50 off above ₹499</p>
+          </div>
+        </div>
+        <button id="btn-apply-mush20" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+          Apply MUSH20 to Cart
+        </button>
+      </div>
+    </section>
+
+    <!-- Categories & Amazon-Style 4x4 Product Grid -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface">Farm-Fresh Mushroom Catalog</h2>
+          <p class="text-body-md text-on-surface-variant">Pick your pack weight, add to cart in one tap, and checkout in under 60 seconds.</p>
+        </div>
+        <p id="catalog-count" class="text-label-md text-on-surface-variant tabular-nums">Showing 12 items</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2 mb-6" role="tablist" aria-label="Mushroom categories">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- 4-Column Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="empty-search-state" class="hidden rounded-lg bg-surface-container-lowest border border-outline-variant p-10 text-center">
+        <span class="material-symbols-outlined text-display-lg text-on-surface-variant mb-2" aria-hidden="true">search_off</span>
+        <h3 class="font-title text-title-lg text-on-surface mb-1">No mushrooms matched your filter</h3>
+        <p class="text-body-md text-on-surface-variant mb-4">Try clearing your search or switching back to All categories.</p>
+        <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Show All Products</button>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 sm:p-8">
+        <h2 class="font-headline text-headline-md text-on-surface mb-6">How It Works — From Farm to Kitchen in 60 Mins</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-lg bg-surface-container-low p-4 flex flex-col gap-2">
+            <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">1</span>
+            <h3 class="font-title text-title-md text-on-surface">Select Fresh Harvest</h3>
+            <p class="text-body-sm text-on-surface-variant">Browse Oyster, Button, Milky, or artisanal mushroom pickles &amp; powders.</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-low p-4 flex flex-col gap-2">
+            <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">2</span>
+            <h3 class="font-title text-title-md text-on-surface">Add to Cart</h3>
+            <p class="text-body-sm text-on-surface-variant">Choose 250g, 500g, or 1kg packs and apply instant coupon codes.</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-low p-4 flex flex-col gap-2">
+            <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">3</span>
+            <h3 class="font-title text-title-md text-on-surface">Quick Guest Checkout</h3>
+            <p class="text-body-sm text-on-surface-variant">No forced login. Enter phone &amp; address, pay via UPI, Card, or COD.</p>
+          </div>
+          <div class="rounded-lg bg-surface-container-low p-4 flex flex-col gap-2">
+            <span class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center font-headline text-title-md">4</span>
+            <h3 class="font-title text-title-md text-on-surface">Doorstep Delivery</h3>
+            <p class="text-body-sm text-on-surface-variant">Live order tracking from packing to your doorstep within 60 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us & Testimonials -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 rounded-xl bg-primary-container border border-outline-variant p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-on-primary-container">Why Families Trust Tashya Mushroom</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-md bg-surface-container-lowest p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">wb_sunny</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Fresh Daily</h3>
+              <p class="text-body-sm text-on-surface-variant">Harvested every morning; zero cold-storage backlog.</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-container-lowest p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">No Chemicals</h3>
+              <p class="text-body-sm text-on-surface-variant">100% pesticide-free and naturally grown on organic substrate.</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-container-lowest p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">agriculture</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Farm to Home</h3>
+              <p class="text-body-sm text-on-surface-variant">Direct from our local grow rooms with zero middlemen.</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-container-lowest p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">clean_hands</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Hygienic Packing</h3>
+              <p class="text-body-sm text-on-surface-variant">Breathable food-grade punnets sealed for peak crispness.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-4">
+        <h2 class="font-headline text-headline-md text-on-surface">Customer Reviews</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <blockquote class="rounded-md bg-surface-container-low p-4 flex flex-col justify-between gap-3">
+            <p class="text-body-md text-on-surface">&#34;The pearl oyster mushrooms arrived in 40 minutes and were super crisp. Best quality I have ordered online.&#34;</p>
+            <footer class="text-label-md text-primary">— Ananya Rao • Indiranagar, Bengaluru</footer>
+          </blockquote>
+          <blockquote class="rounded-md bg-surface-container-low p-4 flex flex-col justify-between gap-3">
+            <p class="text-body-md text-on-surface">&#34;Love the spicy mushroom pickle and combo box. Ordering takes literally 30 seconds and MUSH20 worked great.&#34;</p>
+            <footer class="text-label-md text-primary">— Karthik Menon • Koramangala, Bengaluru</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div>
+        <h3 class="font-headline text-title-lg mb-2">Tashya Mushroom</h3>
+        <p id="footer-city-desc" class="text-body-sm text-primary-container">Farm-fresh mushrooms harvested daily and delivered within 60 minutes across Bengaluru.</p>
+      </div>
+      <div>
+        <h4 class="font-title text-title-md mb-2">Farm Store &amp; Timings</h4>
+        <p id="footer-store-address" class="text-body-sm text-primary-container">Plot 14, Green Valley Agro Park, Bengaluru 560001</p>
+        <p class="text-body-sm text-primary-container mt-1">Open Daily: 6:00 AM – 10:00 PM</p>
+      </div>
+      <div>
+        <h4 class="font-title text-title-md mb-2">Support</h4>
+        <p class="text-body-sm text-primary-container">Phone: +91 98765 43210</p>
+        <p class="text-body-sm text-primary-container">Email: care@tashyamushroom.in</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-prod-name">
+    <div class="bg-surface-container-lowest rounded-xl max-w-2xl w-full overflow-hidden border border-outline-variant shadow-xl grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-surface-container-low h-64 md:h-auto">
+        <img id="modal-prod-img" src alt class="w-full h-full object-cover">
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="modal-prod-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-md mb-1">Category</span>
+              <h3 id="modal-prod-name" class="font-headline text-headline-md text-on-surface">Product Name</h3>
+            </div>
+            <button id="btn-close-prod-modal" type="button" aria-label="Close product details" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-primary-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="modal-prod-desc" class="text-body-md text-on-surface-variant"></p>
+          <div class="rounded-md bg-surface-container-low p-3 text-body-sm text-on-surface-variant">
+            <strong class="text-on-surface">Nutrition (per 100g):</strong> <span id="modal-prod-nutrition"></span>
+          </div>
+          <div>
+            <span class="text-label-md text-on-surface block mb-1.5">Select Pack Weight</span>
+            <div id="modal-weight-options" class="flex items-center gap-2">
+              <!-- Weight buttons -->
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="modal-prod-price" class="font-headline text-headline-md text-on-surface tabular-nums">₹120</span>
+            <span id="modal-prod-mrp" class="text-body-sm text-on-surface-variant line-through ml-1 tabular-nums">₹150</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-modal-add" type="button" class="px-4 py-2.5 rounded-md border border-primary bg-primary-container text-primary font-label text-label-md hover:opacity-90">
+              Add to Cart
+            </button>
+            <button id="btn-modal-buy" type="button" class="px-4 py-2.5 rounded-md bg-accent text-on-accent font-label text-label-md hover:opacity-90">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart & Checkout Drawer -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-40 bg-on-surface/50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <aside class="bg-surface-container-lowest w-full max-w-md min-h-[1024px] flex flex-col justify-between shadow-2xl border-l border-outline-variant overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Drawer Header -->
+      <div class="sticky top-0 z-10 bg-surface-container-lowest border-b border-outline-variant px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">shopping_bag</span>
+          <h2 id="drawer-title" class="font-headline text-title-lg text-on-surface">Your Tashya Mushroom Cart</h2>
+        </div>
+        <button id="btn-close-cart" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Step 1: Cart View -->
+      <div id="drawer-cart-view" class="flex-1 flex flex-col justify-between p-5 gap-5">
+        <div id="cart-items-list" class="flex flex-col gap-3">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="cart-empty-view" class="hidden py-12 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">shopping_cart</span>
+          <p class="font-title text-title-md text-on-surface">Your cart is empty</p>
+          <p class="text-body-sm text-on-surface-variant">Add farm-fresh mushrooms to get started.</p>
+        </div>
+
+        <div id="cart-summary-section" class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+          <!-- Coupon Box -->
+          <div>
+            <label class="text-label-md text-on-surface block mb-1.5" for="coupon-input">Apply Coupon Code</label>
+            <div class="flex gap-2">
+              <input id="coupon-input" type="text" placeholder="Try MUSH20, FIRST10, FRESH50" class="flex-1 rounded-md border border-outline-variant bg-surface-container-low px-3 py-2 text-body-md uppercase text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button id="btn-apply-coupon" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">Apply</button>
+            </div>
+            <p id="coupon-feedback" class="text-body-sm mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Bill Details -->
+          <div class="rounded-lg bg-surface-container-low p-4 flex flex-col gap-2 text-body-md">
+            <h3 class="font-title text-title-md text-on-surface mb-1">Bill Details</h3>
+            <div class="flex justify-between text-on-surface-variant"><span>Item Total</span><span id="bill-subtotal" class="tabular-nums">₹0</span></div>
+            <div class="flex justify-between text-on-surface-variant"><span>Delivery Fee</span><span id="bill-delivery" class="tabular-nums">₹30</span></div>
+            <div class="flex justify-between text-on-surface-variant"><span>Hygienic Packing Fee</span><span id="bill-packing" class="tabular-nums">₹10</span></div>
+            <div id="bill-discount-row" class="hidden flex justify-between text-primary font-medium"><span>Coupon Discount</span><span id="bill-discount" class="tabular-nums">-₹0</span></div>
+            <div class="pt-2 border-t border-outline-variant flex justify-between font-headline text-title-lg text-on-surface">
+              <span>To Pay</span>
+              <span id="bill-total" class="tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <button id="btn-proceed-checkout" type="button" class="w-full py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90">
+            Buy Now &amp; Proceed to Payment
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Checkout Form View -->
+      <form id="drawer-checkout-view" class="hidden flex-1 flex flex-col justify-between p-5 gap-4" novalidate>
+        <div class="flex flex-col gap-3.5">
+          <button id="btn-back-to-cart" type="button" class="inline-flex items-center gap-1 text-label-md text-primary self-start">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Cart</span>
+          </button>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-on-surface">Full Name *</span>
+            <input id="chk-name" type="text" placeholder="e.g. Priya Sharma" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="err-name" class="hidden text-body-sm text-error">Please enter your full name.</span>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-on-surface">10-Digit Mobile Number *</span>
+            <input id="chk-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" class="rounded-md border border-outline-variant px-3 py-2 text-body-md tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="err-phone" class="hidden text-body-sm text-error">Enter a valid 10-digit mobile number.</span>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-on-surface">Delivery Address *</span>
+            <textarea id="chk-address" rows="2" placeholder="Flat / House No., Street, Landmark, Bengaluru Pincode" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+            <span id="err-address" class="hidden text-body-sm text-error">Delivery address cannot be empty.</span>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-label-md text-on-surface">Delivery Slot</span>
+            <select id="chk-slot" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Today (Within 60 Mins)">Today (Within 60 Mins)</option>
+              <option value="Tomorrow Morning (7 AM - 9 AM)">Tomorrow Morning (7 AM - 9 AM)</option>
+            </select>
+          </label>
+
+          <div>
+            <span class="text-label-md text-on-surface block mb-1.5">Payment Method</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label id="pay-opt-upi" class="cursor-pointer">
+                <input type="radio" name="payment" value="Razorpay" checked class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-md border border-outline-variant text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-primary">Pay Online (Razorpay — UPI / Card)</span>
+              </label>
+              <label id="pay-opt-cod" class="cursor-pointer">
+                <input type="radio" name="payment" value="COD" class="sr-only peer">
+                <span class="block text-center py-2.5 px-2 rounded-md border border-outline-variant text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-primary">Cash On Delivery (COD)</span>
+              </label>
+            </div>
+
+            <!-- Razorpay / Online Payment Panel -->
+            <div id="pay-panel-upi" class="mt-3 rounded-md bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-label-md text-on-surface font-semibold">Razorpay Secure Checkout</span>
+                <span id="rzp-mode-badge" class="px-2 py-0.5 rounded-full bg-primary-container text-primary text-label-md">Demo Mode (No Key)</span>
+              </div>
+              <div class="rounded-md bg-primary-container/60 border border-primary/25 p-2.5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-label-md text-primary font-semibold">Pay To: <span id="pay-merchant-name">Tashya Mushroom Farms</span></span>
+                  <button id="btn-copy-upi" type="button" class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant text-label-md text-primary hover:border-primary">Copy UPI</button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-body-sm">
+                  <span>UPI ID: <strong id="pay-merchant-upi" class="font-mono text-on-surface">tashyamushroom@okaxis</strong></span>
+                  <span class="text-on-surface-variant">GPay/PhonePe: <strong id="pay-merchant-phone" class="tabular-nums text-on-surface">+91 98765 43210</strong></span>
+                </div>
+                <a id="btn-upi-deeplink" href="upi://pay?pa=tashyamushroom@okaxis&amp;pn=Tashya%20Mushroom%20Farms&amp;cu=INR" class="mt-0.5 inline-flex items-center justify-center gap-1.5 w-full py-1.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                  <span id="upi-deeplink-label">Open UPI App to Pay</span>
+                </a>
+              </div>
+              <p class="text-body-sm text-on-surface-variant">Supports GPay, PhonePe, Paytm, Credit/Debit Cards &amp; NetBanking. Click Pay below to complete.</p>
+            </div>
+
+            <!-- COD Panel -->
+            <div id="pay-panel-cod" class="hidden mt-3 rounded-md bg-primary-container/60 border border-outline-variant p-3 text-body-sm text-on-primary-container">
+              Pay cash or scan our delivery partner&#39;s UPI QR at your doorstep in Bengaluru.
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky bottom-0 bg-surface-container-lowest pt-3 pb-1 border-t border-outline-variant">
+          <button id="btn-place-order" type="submit" class="w-full py-3 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90">
+            Pay &amp; Place Order
+          </button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Order Success & Live Tracking Modal -->
+  <div id="tracking-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Order Tracking">
+    <div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-6 border border-outline-variant shadow-xl flex flex-col gap-5">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </span>
+          <div>
+            <h3 class="font-headline text-headline-md text-on-surface">Order Confirmed!</h3>
+            <p class="text-body-sm text-on-surface-variant">Order ID: <span id="track-order-id" class="font-mono text-mono-md text-primary">FM-1001</span></p>
+          </div>
+        </div>
+        <button id="btn-close-tracking" type="button" aria-label="Close tracking" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="rounded-lg bg-surface-container-low p-4 flex justify-between items-center">
+        <div>
+          <p class="text-body-sm text-on-surface-variant">Estimated Delivery</p>
+          <p id="track-eta" class="font-title text-title-md text-on-surface">45–60 Mins</p>
+        </div>
+        <div class="text-right">
+          <p class="text-body-sm text-on-surface-variant">Total Paid</p>
+          <p id="track-total" class="font-headline text-title-lg text-primary tabular-nums">₹0</p>
+        </div>
+      </div>
+
+      <!-- 5-Step Status Bar -->
+      <div>
+        <h4 class="text-label-md text-on-surface mb-3">Live Order Status</h4>
+        <div id="track-steps" class="flex flex-col gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <button id="btn-continue-shopping" type="button" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Customer OTP Login / Register Modal -->
+  <div id="otp-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Customer Login or Register">
+    <div class="bg-surface-container-lowest rounded-xl max-w-sm w-full p-6 border border-outline-variant shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-headline text-title-lg text-on-surface">Login / Register</h3>
+          <p class="text-body-sm text-on-surface-variant">Customer access only via OTP</p>
+        </div>
+        <button id="btn-close-otp" type="button" aria-label="Close login" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Step 1: Mobile or Email + Name -->
+      <div id="otp-step-1" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-on-surface">Full Name (for new users)</span>
+          <input id="otp-name" type="text" placeholder="e.g. Priya Sharma" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-label-md text-on-surface">Mobile Number or Email ID *</span>
+          <input id="otp-identifier" type="text" placeholder="10-digit mobile or you@email.com" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <p id="otp-err-1" class="hidden text-body-sm text-error"></p>
+        <button id="btn-send-otp" type="button" class="w-full py-2.5 rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-90">Send OTP</button>
+      </div>
+
+      <!-- Step 2: Enter 6-digit OTP -->
+      <div id="otp-step-2" class="hidden flex flex-col gap-3">
+        <div class="rounded-md bg-primary-container p-3 text-body-sm text-on-primary-container">
+          <p>6-digit OTP generated for <strong id="otp-sent-to"></strong></p>
+          <p class="mt-1">Your OTP Code: <strong id="otp-demo-code" class="font-mono text-title-md text-primary"></strong></p>
+        </div>
+        <label class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-on-surface">Enter 6-Digit OTP *</span>
+            <button id="btn-resend-otp" type="button" class="text-label-md text-primary hover:underline">Resend OTP</button>
+          </div>
+          <input id="otp-code-input" type="tel" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit OTP" class="rounded-md border border-outline-variant px-3 py-2 text-body-md font-mono tracking-widest focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <p id="otp-err-2" class="hidden text-body-sm text-error">Invalid OTP. Please check and try again.</p>
+        <div class="flex gap-2">
+          <button id="btn-otp-back" type="button" class="px-3 py-2.5 rounded-md border border-outline-variant text-label-md">Back</button>
+          <button id="btn-verify-otp" type="button" class="flex-1 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Verify &amp; Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Cart & Buy Bar (Swiggy/Zomato style) -->
+  <div id="sticky-cart-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-2xl rounded-xl bg-primary text-on-primary px-4 py-3 shadow-xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+      <div class="min-w-0">
+        <p id="sticky-cart-summary" class="font-title text-title-md tabular-nums truncate">1 Item • ₹120</p>
+        <p class="text-body-sm opacity-90 truncate">Ready for checkout</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-sticky-view-cart" type="button" class="px-3 py-2 rounded-md border border-on-primary/40 text-on-primary font-label text-label-md hover:bg-on-primary/10">View Cart</button>
+      <button id="btn-sticky-buy-now" type="button" class="px-3.5 py-2 rounded-md bg-accent text-on-accent font-label text-label-md hover:opacity-90 active:scale-95 transition-transform duration-state-change">Buy &amp; Pay →</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-on-surface text-surface-container-lowest font-label text-label-md shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Added to cart</span>
+  </div>
+
+  <script data-stitch-original-script="633d9057a48cf2ad===../../images/prod_oyster.jpg|||50d8114226e8ecfb===../../images/prod_button.jpg|||fa281dca419f76d8===../../images/prod_milky.jpg|||a48f5bec96606b9d===../../images/prod_shiitake.jpg|||633d9057a48cf2ad===../../images/prod_oyster.jpg|||50d8114226e8ecfb===../../images/prod_button.jpg|||54ff162f54fe8176===../../images/prod_dried.jpg|||15487e0e0dbda0ae===../../images/prod_pickle.jpg|||4049213c6a1b6e29===../../images/prod_powder.jpg|||aa9cbdf1d319ce8c===../../images/prod_combo.jpg|||aa9cbdf1d319ce8c===../../images/prod_combo.jpg|||15487e0e0dbda0ae===../../images/prod_pickle.jpg">
+    (function () {
+      'use strict';
+
+      // Safe storage wrapper (handles sandboxed srcdoc iframes without crashing)
+      const memStore = {};
+      function safeGet(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return memStore[key] !== undefined ? memStore[key] : fallback;
+        }
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      const DEFAULT_PRODUCTS = [
+        { id: 'p1', name: 'Fresh Pearl Oyster Mushroom', category: 'Oyster Mushroom', weight: '250g', price: 120, mrp: 150, rating: 4.9, stock: 28, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCSNkWcdMgEYeJiJoiLcFUK6pg7RwzbI7t3A60BWblnd7Jq8vYjvkzHE1JIn-y0bN5bMG0S5OZF2ciDHuU7msa8o4qFPiu8-z3MkhanD5rCVog8LEaHOMkjrcQy3AwpGnRN_WJkbxm2u-NAEAPrUtQaycHy0PkWxtbpo6kiXSkI9sSgTL_2Gt3swxqBVtcvzy3o09pDRIEhmsDQg86jT5zQK2SLgqE1xB97nm3v-jnTI3q2kd7m', desc: 'Delicate, velvety pearl oyster clusters harvested at dawn. Ideal for stir-fries, soups, and crispy pakoras.', nutrition: 'Protein 3.3g • Fiber 2.3g • 33 kcal' },
+        { id: 'p2', name: 'Organic White Button Mushroom', category: 'Button Mushroom', weight: '250g', price: 95, mrp: 120, rating: 4.8, stock: 45, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDXzZQmWPdXcRoRna2bNIE_xqNVKa1ocpxgkUQvxFo-3DExB1xshIzM5s0HbSxJlZqMl3AqnidZuTsX9MAQySgei1IDAzZI2Ug7_y80zwJfOxZSTGNzZ0EiB4wCgrL1FcM2Y4tUcvkoWOv75e9cGUMJ-1RLhAAnVVfYM5VsTXkgCIMwBURy9O--qq-vtMA7zQ9ydO6QSKsH_0RI2h3Xl6PgcfiWzng-xotL5adknjqZjC9tC6KL', desc: 'Crisp, firm white button mushrooms perfect for matar mushroom, pasta, pizzas, and curries.', nutrition: 'Protein 3.1g • Vitamin D • 22 kcal' },
+        { id: 'p3', name: 'Farm Fresh Milky Mushroom', category: 'Milky Mushroom', weight: '500g', price: 185, mrp: 220, rating: 4.8, stock: 19, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBaIPv1utSSiKyVsf5XUbdj9pP52aRxjWkIJr7zlHxafTxzEtstfPf7MopSfIAd4CNLtO1x-e-paLlwRPz4HpTvAL0LvT3tbRJzCZzHGS_lhJjfpkg_pFkQjeWPbzkihzkAI8M2aCadkuqz59zkc6sQfawIdPuk9CclIyNCKs0zW806vuqtavkETKoBFPSlKAQxeWjF-YR7jnPlwdpfscE28r6Rl0inSXHwBM1gbpztEUvGz_I', desc: 'Meaty, tropical white milky mushrooms that hold their texture beautifully in rich Indian gravies and grills.', nutrition: 'Protein 3.8g • Potassium 318mg • 35 kcal' },
+        { id: 'p4', name: 'Forest Shiitake Fresh Pack', category: 'Oyster Mushroom', weight: '250g', price: 240, mrp: 290, rating: 4.9, stock: 12, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBFOP0JdVLK25FM94boiUyRUR1z_SyQPOUr6j8AsIoz-wJlHtBAGMY49PUKPOPYGTZsmIavM6r4CReKSQP165li0n-RHV9Er0Ec52iGmVvfLP0eaJzTkRwRe6eT_oTYSdUVpQkUZG80UtFVXzjANHkRCK0AYZoAb6sgDEcJ7JZutLFpdIb8qn-KmE5-qy_bOTn2ESkffaXmtshNrmdqD143kmCD7nbjTInakd9Ux822jltRpwhVinWs', desc: 'Rich umami shiitake caps grown on natural oak sawdust logs. Great for ramen, risotto, and garlic butter sautés.', nutrition: 'Protein 2.2g • Zinc & Selenium • 34 kcal' },
+        { id: 'p5', name: 'King Oyster Gourmet Pack', category: 'Oyster Mushroom', weight: '500g', price: 260, mrp: 310, rating: 4.7, stock: 15, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCSNkWcdMgEYeJiJoiLcFUK6pg7RwzbI7t3A60BWblnd7Jq8vYjvkzHE1JIn-y0bN5bMG0S5OZF2ciDHuU7msa8o4qFPiu8-z3MkhanD5rCVog8LEaHOMkjrcQy3AwpGnRN_WJkbxm2u-NAEAPrUtQaycHy0PkWxtbpo6kiXSkI9sSgTL_2Gt3swxqBVtcvzy3o09pDRIEhmsDQg86jT5zQK2SLgqE1xB97nm3v-jnTI3q2kd7m', desc: 'Thick, succulent stems with mild nutty flavor—slice into medallions for pan-searing.', nutrition: 'Protein 3.5g • Fiber 2.8g • 36 kcal' },
+        { id: 'p6', name: 'Jumbo Button Party Pack', category: 'Button Mushroom', weight: '1kg', price: 340, mrp: 420, rating: 4.8, stock: 22, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDXzZQmWPdXcRoRna2bNIE_xqNVKa1ocpxgkUQvxFo-3DExB1xshIzM5s0HbSxJlZqMl3AqnidZuTsX9MAQySgei1IDAzZI2Ug7_y80zwJfOxZSTGNzZ0EiB4wCgrL1FcM2Y4tUcvkoWOv75e9cGUMJ-1RLhAAnVVfYM5VsTXkgCIMwBURy9O--qq-vtMA7zQ9ydO6QSKsH_0RI2h3Xl6PgcfiWzng-xotL5adknjqZjC9tC6KL', desc: 'Value 1kg family harvest punnet of cleaned, sorted white button mushrooms.', nutrition: 'Protein 3.1g • B-Vitamins • 22 kcal' },
+        { id: 'p7', name: 'Sun-Dried Oyster Slices Jar', category: 'Dried Mushroom', weight: '250g', price: 299, mrp: 360, rating: 4.8, stock: 30, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDAF9w-tNsdJI0GfH9q9dJS_nDuTqcuDtw6rZzQhvV9FM55aDwkyK6VA8OGQKZ0FvXUM3Jlu0zU2vl3rliywzi1zWHdPTU-sCVdxSPWgNT2bw1i_izW7dgWInzHf1rxYyqsTNqWIIEfQPuegfjLOxLU-m6V7CgH6W_DK3YLbwQ7-UoOIRGYx_oJ90Kj0iYgDxhKoKF1_wJiBLtCXbNYWBg7ftapEIC9rmeevIcBm99Ucfb3DLk', desc: 'Naturally dehydrated oyster slices with 12-month shelf life. Soak 15 mins in warm water before cooking.', nutrition: 'Protein 19g • Iron 4.5mg • 280 kcal' },
+        { id: 'p8', name: 'Spiced Farm Mushroom Pickle', category: 'Mushroom Pickle', weight: '250g', price: 210, mrp: 250, rating: 4.9, stock: 24, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB5g3ToR0YJXPuWKa7nY-4Zpmr3gLZ3QqlEP0r8nfTsHzjeRqOlnw_w_Ag8x9tf9rTlWm_BiRq3eRsQkh1sKKdFmLMm0RgmOkuUnG6AX1R53yD_tD8ljACtY1jrchQwHvnaUQgOLPGxecSO_5u49SE_qyhwKUgeiva9HI8hSeeqr8hJ9SSJsZrmwcd0zEX_zd5upeHvNOvr40ZUEXGU4guGe0qtl4GcSENC9L0ccJ-dg9JLBeA', desc: 'Homemade cold-pressed mustard oil mushroom achaar with roasted fenugreek, fennel, and red chilli.', nutrition: 'Probiotic Spices • Zero Preservatives' },
+        { id: 'p9', name: 'Immunity Mushroom Super Powder', category: 'Mushroom Powder', weight: '250g', price: 380, mrp: 450, rating: 4.9, stock: 16, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDQdK_gPTbfnDvA63SJJAcEfWLYaJUfIbnWZ3g3B0Pg8O8_q1JJhzDkTJvaWyemp6pf-0Wb_uru3a2J4OtkQHvl_zdBZn8FFcnXYKadfW6FTcUbtypCtX0SQlcE1ytmFSXkJYTFYVfbu_rgRMdqtHeaTuWFuQpmbDrEWKwWDUHljqrDtK8R69uTFbnoTQvmwMGNEU97T4f-BSgQ-HyC6bENAvrqqLgWdKv23hW8mDfy1FSfDlc', desc: 'Finely milled blend of dried oyster and shiitake mushrooms. Stir into soups, smoothies, or dal for instant umami & protein.', nutrition: 'Protein 22g • Beta-Glucans • 290 kcal' },
+        { id: 'p10', name: 'Weekly Family Harvest Combo', category: 'Combo Packs', weight: '1kg', price: 399, mrp: 499, rating: 4.9, stock: 14, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAknHeZDG59nnprvF1cPVuKuh_81Hp9c1MPKvTohZtFzXnIZQtZ0KHlfaOnXQ2_oHi89RHCCQTFaPdaUAwElHjBjxCzw8DOp5N0z-O8k1kMBusJPsO8V1_1Se8YayX5jzrEJGIDsi2rX-ZnLb8A2bMLQF300k3-IJ7STOaBGCirqA8HJrfervfGdjEsuvPV4NGo9BirGjFlTTu8R1Ys4MmvQnUmut7c-BowzMoj6u9HQuRPo7E', desc: 'Best-selling combo of 500g Button + 250g Oyster + 250g Milky mushrooms harvested the same morning.', nutrition: '3 Fresh Varieties • Save ₹100' },
+        { id: 'p11', name: 'Protein & Curry Combo Box', category: 'Combo Packs', weight: '500g', price: 299, mrp: 360, rating: 4.7, stock: 8, available: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAknHeZDG59nnprvF1cPVuKuh_81Hp9c1MPKvTohZtFzXnIZQtZ0KHlfaOnXQ2_oHi89RHCCQTFaPdaUAwElHjBjxCzw8DOp5N0z-O8k1kMBusJPsO8V1_1Se8YayX5jzrEJGIDsi2rX-ZnLb8A2bMLQF300k3-IJ7STOaBGCirqA8HJrfervfGdjEsuvPV4NGo9BirGjFlTTu8R1Ys4MmvQnUmut7c-BowzMoj6u9HQuRPo7E', desc: 'Includes 250g Milky Mushroom + 250g Button Mushroom + sample Spice Mix sachet.', nutrition: 'High Protein • Chef Curated' },
+        { id: 'p12', name: 'Garlic Herb Mushroom Pickle', category: 'Mushroom Pickle', weight: '250g', price: 225, mrp: 270, rating: 4.8, stock: 0, available: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB5g3ToR0YJXPuWKa7nY-4Zpmr3gLZ3QqlEP0r8nfTsHzjeRqOlnw_w_Ag8x9tf9rTlWm_BiRq3eRsQkh1sKKdFmLMm0RgmOkuUnG6AX1R53yD_tD8ljACtY1jrchQwHvnaUQgOLPGxecSO_5u49SE_qyhwKUgeiva9HI8hSeeqr8hJ9SSJsZrmwcd0zEX_zd5upeHvNOvr40ZUEXGU4guGe0qtl4GcSENC9L0ccJ-dg9JLBeA', desc: 'Small-batch roasted garlic & button mushroom pickle. Restocking tomorrow morning!', nutrition: 'Zero Artificial Colors' }
+      ];
+
+      const DEFAULT_COUPONS = [
+        { code: 'MUSH20', type: 'percent', value: 20, minOrder: 0, active: true, expiry: '2026-12-31' },
+        { code: 'FIRST10', type: 'percent', value: 10, minOrder: 0, active: true, expiry: '2026-12-31' },
+        { code: 'FRESH50', type: 'flat', value: 50, minOrder: 499, active: true, expiry: '2026-12-31' }
+      ];
+
+      const DEFAULT_SETTINGS = {
+        locationName: 'Bengaluru',
+        storeAddress: 'Plot 14, Green Valley Agro Park, Bengaluru 560001',
+        deliveryFee: 30,
+        freeDeliveryAbove: 499,
+        packingFee: 10,
+        pincodes: '560001, 560034, 560038, 560066',
+        merchantName: 'Tashya Mushroom Farms',
+        merchantUpi: 'tashyamushroom@okaxis',
+        merchantPhone: '+91 98765 43210',
+        razorpayKeyId: '',
+        firebaseApiKey: '',
+        payUpi: true,
+        payCod: true,
+        shopOpen: true
+      };
+
+      const DEFAULT_BANNERS = {
+        heroTitle: 'Farm Fresh Mushrooms, Harvested Today — Delivered in 60 Mins',
+        offerTitle: 'FLAT 20% OFF — Use Code MUSH20'
+      };
+
+      const CATEGORIES = [
+        'All', 'Oyster Mushroom', 'Button Mushroom', 'Milky Mushroom',
+        'Dried Mushroom', 'Mushroom Pickle', 'Mushroom Powder', 'Combo Packs'
+      ];
+
+      // Initialize shared state in localStorage if empty
+      if (!safeGet('fm_products', null)) safeSet('fm_products', DEFAULT_PRODUCTS);
+      if (!safeGet('fm_coupons', null)) safeSet('fm_coupons', DEFAULT_COUPONS);
+      if (!safeGet('fm_settings', null)) safeSet('fm_settings', DEFAULT_SETTINGS);
+      if (!safeGet('fm_banners', null)) safeSet('fm_banners', DEFAULT_BANNERS);
+      if (!safeGet('fm_orders', null)) safeSet('fm_orders', []);
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let cart = safeGet('fm_cart', []);
+      let appliedCoupon = safeGet('fm_applied_coupon', null);
+      let activeModalProduct = null;
+      let modalWeight = '250g';
+
+      function getProducts() { return safeGet('fm_products', DEFAULT_PRODUCTS); }
+      function getCoupons() { return safeGet('fm_coupons', DEFAULT_COUPONS); }
+      function getSettings() { return safeGet('fm_settings', DEFAULT_SETTINGS); }
+      function getBanners() { return safeGet('fm_banners', DEFAULT_BANNERS); }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function applySettingsAndBanners() {
+        const settings = getSettings();
+        const banners = getBanners();
+        const loc = settings.locationName || 'Bengaluru';
+        const addr = settings.storeAddress || 'Plot 14, Green Valley Agro Park, Bengaluru 560001';
+        document.getElementById('location-label').textContent = `${loc} • 60 Mins`;
+        document.getElementById('footer-city-desc').textContent = `Farm-fresh mushrooms harvested daily and delivered within 60 minutes across ${loc}.`;
+        document.getElementById('footer-store-address').textContent = addr;
+        document.getElementById('hero-title').textContent = banners.heroTitle;
+        document.getElementById('offer-banner-title').textContent = banners.offerTitle;
+        const closedBanner = document.getElementById('shop-closed-banner');
+        if (!settings.shopOpen) closedBanner.classList.remove('hidden');
+        else closedBanner.classList.add('hidden');
+
+        const mName = settings.merchantName || 'Tashya Mushroom Farms';
+        const mUpi = settings.merchantUpi || 'tashyamushroom@okaxis';
+        const mPhone = settings.merchantPhone || '+91 98765 43210';
+        const elMName = document.getElementById('pay-merchant-name');
+        const elMUpi = document.getElementById('pay-merchant-upi');
+        const elMPhone = document.getElementById('pay-merchant-phone');
+        const elRzpBadge = document.getElementById('rzp-mode-badge');
+        if (elMName) elMName.textContent = mName;
+        if (elMUpi) elMUpi.textContent = mUpi;
+        if (elMPhone) elMPhone.textContent = mPhone;
+        if (elRzpBadge) elRzpBadge.textContent = settings.razorpayKeyId ? 'Live Razorpay' : 'Demo Mode (No Key)';
+
+        const payMap = [
+          { id: 'pay-opt-upi', enabled: settings.payUpi !== false, val: 'Razorpay' },
+          { id: 'pay-opt-cod', enabled: settings.payCod !== false, val: 'COD' }
+        ];
+        payMap.forEach(p => {
+          const el = document.getElementById(p.id);
+          if (el) el.classList.toggle('hidden', !p.enabled);
+        });
+        const checked = document.querySelector('input[name="payment"]:checked');
+        if (checked && !payMap.find(p => p.val === checked.value && p.enabled)) {
+          const firstEnabled = payMap.find(p => p.enabled);
+          if (firstEnabled) {
+            const radio = document.querySelector(`input[name="payment"][value="${firstEnabled.val}"]`);
+            if (radio) {
+              radio.checked = true;
+              radio.dispatchEvent(new Event('change'));
+            }
+          }
+        }
+      }
+
+      function renderCategories() {
+        const wrap = document.getElementById('category-tabs');
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const active = cat === activeCategory;
+          return `<button type="button" role="tab" aria-selected="${active}" data-cat="${cat}"
+            class="px-3.5 py-2 rounded-full font-label text-label-md transition-colors duration-state-change ${active ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-primary-container'}">
+            ${cat}
+          </button>`;
+        }).join('');
+        wrap.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderCategories();
+            renderProducts();
+          });
+        });
+      }
+
+      function getCartQty(prodId, weight) {
+        const item = cart.find(i => i.id === prodId && i.weight === weight);
+        return item ? item.qty : 0;
+      }
+
+      function updateCart(prod, weight, delta, customPrice) {
+        const price = customPrice || prod.price;
+        const idx = cart.findIndex(i => i.id === prod.id && i.weight === weight);
+        if (idx === -1 && delta > 0) {
+          cart.push({ id: prod.id, name: prod.name, weight, price, image: prod.image, qty: delta });
+          showToast(`Added ${prod.name} (${weight}) to cart`);
+        } else if (idx !== -1) {
+          cart[idx].qty += delta;
+          if (cart[idx].qty <= 0) {
+            cart.splice(idx, 1);
+            showToast(`Removed ${prod.name} from cart`);
+          }
+        }
+        safeSet('fm_cart', cart);
+        renderProducts();
+        renderCart();
+      }
+
+      function renderProducts() {
+        const products = getProducts();
+        const filtered = products.filter(p => {
+          const matchCat = activeCategory === 'All' || p.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById('catalog-count').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+        const grid = document.getElementById('product-grid');
+        const empty = document.getElementById('empty-search-state');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(p => {
+          const outOfStock = !p.available || Number(p.stock) <= 0;
+          const qty = getCartQty(p.id, p.weight);
+          const discountPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+              class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-4 shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-2.5">
+                <div class="relative rounded-md overflow-hidden bg-surface-container-low aspect-square cursor-pointer" data-open-prod="${p.id}">
+                  <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                  ${!outOfStock && discountPct > 0 ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-md tabular-nums">${discountPct}% OFF</span>` : ''}
+                  ${outOfStock ? `<span class="absolute inset-0 bg-on-surface/55 flex items-center justify-center"><span class="px-3 py-1 rounded-full bg-error text-on-error font-label text-label-md">Out of Stock</span></span>` : ''}
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>Veg
+                  </span>
+                  <span class="text-label-md text-on-surface-variant tabular-nums">${p.rating} ★</span>
+                </div>
+
+                <div class="cursor-pointer" data-open-prod="${p.id}">
+                  <h3 class="font-title text-title-md text-on-surface leading-snug">${p.name}</h3>
+                  <p class="text-body-sm text-on-surface-variant mt-0.5">${p.weight} • ${p.category}</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-headline text-title-lg text-on-surface tabular-nums">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-body-sm text-on-surface-variant line-through ml-1 tabular-nums">₹${p.mrp}</span>` : ''}
+                </div>
+
+                ${outOfStock ? `
+                  <button type="button" disabled class="px-3.5 py-2 rounded-md bg-surface-container text-on-surface-variant font-label text-label-md cursor-not-allowed">Out of Stock</button>
+                ` : `
+                  <div class="flex items-center gap-1.5">
+                    ${qty > 0 ? `
+                      <div class="inline-flex items-center rounded-md bg-primary text-on-primary">
+                        <button type="button" data-dec="${p.id}" aria-label="Decrease quantity" class="px-2 py-1.5 font-label text-label-md hover:opacity-80">−</button>
+                        <span class="px-1.5 font-label text-label-md tabular-nums">${qty}</span>
+                        <button type="button" data-inc="${p.id}" aria-label="Increase quantity" class="px-2 py-1.5 font-label text-label-md hover:opacity-80">+</button>
+                      </div>
+                    ` : `
+                      <button type="button" data-add="${p.id}" class="px-3 py-2 rounded-md border border-primary bg-primary-container text-primary font-label text-label-md hover:opacity-90 active:scale-95 transition-transform duration-state-change">Add +</button>
+                    `}
+                    <button type="button" data-buy="${p.id}" class="px-3 py-2 rounded-md bg-accent text-on-accent font-label text-label-md hover:opacity-90 active:scale-95 transition-transform duration-state-change">Buy</button>
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-prod]').forEach(el => {
+          el.addEventListener('click', () => openProductModal(el.getAttribute('data-open-prod')));
+        });
+        grid.querySelectorAll('[data-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = getProducts().find(x => x.id === btn.getAttribute('data-add'));
+            if (p) updateCart(p, p.weight, 1, p.price);
+          });
+        });
+        grid.querySelectorAll('[data-buy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = getProducts().find(x => x.id === btn.getAttribute('data-buy'));
+            if (p) {
+              if (getCartQty(p.id, p.weight) === 0) updateCart(p, p.weight, 1, p.price);
+              openCheckoutDirectly();
+            }
+          });
+        });
+        grid.querySelectorAll('[data-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = getProducts().find(x => x.id === btn.getAttribute('data-inc'));
+            if (p) updateCart(p, p.weight, 1, p.price);
+          });
+        });
+        grid.querySelectorAll('[data-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = getProducts().find(x => x.id === btn.getAttribute('data-dec'));
+            if (p) updateCart(p, p.weight, -1, p.price);
+          });
+        });
+      }
+
+      function openProductModal(prodId) {
+        const p = getProducts().find(x => x.id === prodId);
+        if (!p) return;
+        activeModalProduct = p;
+        modalWeight = p.weight;
+
+        document.getElementById('modal-prod-img').src = p.image;
+        document.getElementById('modal-prod-img').alt = p.name;
+        document.getElementById('modal-prod-cat').textContent = p.category;
+        document.getElementById('modal-prod-name').textContent = p.name;
+        document.getElementById('modal-prod-desc').textContent = p.desc;
+        document.getElementById('modal-prod-nutrition').textContent = p.nutrition;
+
+        renderModalWeights();
+        document.getElementById('product-modal').classList.remove('hidden');
+      }
+
+      function getMultiplier(weight) {
+        if (weight === '500g') return 1.9;
+        if (weight === '1kg') return 3.6;
+        return 1;
+      }
+
+      function renderModalWeights() {
+        const p = activeModalProduct;
+        const baseMult = getMultiplier(p.weight);
+        const selMult = getMultiplier(modalWeight);
+        const calcPrice = Math.round((p.price / baseMult) * selMult);
+        const calcMrp = Math.round((p.mrp / baseMult) * selMult);
+
+        document.getElementById('modal-prod-price').textContent = `₹${calcPrice}`;
+        document.getElementById('modal-prod-mrp').textContent = `₹${calcMrp}`;
+
+        const weights = ['250g', '500g', '1kg'];
+        const wrap = document.getElementById('modal-weight-options');
+        wrap.innerHTML = weights.map(w => `
+          <button type="button" data-w="${w}" class="px-3 py-1.5 rounded-md border font-label text-label-md ${w === modalWeight ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant'}">${w}</button>
+        `).join('');
+        wrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            modalWeight = b.getAttribute('data-w');
+            renderModalWeights();
+          });
+        });
+
+        const addBtn = document.getElementById('btn-modal-add');
+        const buyBtn = document.getElementById('btn-modal-buy');
+        const out = !p.available || Number(p.stock) <= 0;
+        addBtn.disabled = out;
+        buyBtn.disabled = out;
+        buyBtn.classList.toggle('hidden', out);
+        addBtn.textContent = out ? 'Out of Stock' : `Add ${modalWeight} — ₹${calcPrice}`;
+      }
+
+      function computeBill() {
+        const settings = getSettings();
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const delivery = subtotal === 0 || subtotal >= settings.freeDeliveryAbove ? 0 : settings.deliveryFee;
+        const packing = subtotal === 0 ? 0 : settings.packingFee;
+
+        let discount = 0;
+        if (appliedCoupon && subtotal > 0) {
+          if (subtotal >= (appliedCoupon.minOrder || 0)) {
+            discount = appliedCoupon.type === 'percent'
+              ? Math.round((subtotal * appliedCoupon.value) / 100)
+              : appliedCoupon.value;
+          }
+        }
+        const total = Math.max(0, subtotal + delivery + packing - discount);
+        return { subtotal, delivery, packing, discount, total };
+      }
+
+      function renderCart() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cart-count-badge').textContent = count;
+
+        const list = document.getElementById('cart-items-list');
+        const empty = document.getElementById('cart-empty-view');
+        const summary = document.getElementById('cart-summary-section');
+        const stickyBar = document.getElementById('sticky-cart-bar');
+
+        if (cart.length === 0) {
+          list.innerHTML = '';
+          empty.classList.remove('hidden');
+          summary.classList.add('hidden');
+          if (stickyBar) stickyBar.classList.add('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        summary.classList.remove('hidden');
+
+        list.innerHTML = cart.map((item, idx) => `
+          <div class="rounded-lg border border-outline-variant bg-surface-container-low p-3 flex items-center justify-between gap-3">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-md object-cover">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">${item.name}</p>
+              <p class="text-body-sm text-on-surface-variant">${item.weight} • ₹${item.price}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center rounded-md bg-primary text-on-primary">
+                <button type="button" data-cdec="${idx}" class="px-2 py-1 text-label-md">−</button>
+                <span class="px-1.5 text-label-md tabular-nums">${item.qty}</span>
+                <button type="button" data-cinc="${idx}" class="px-2 py-1 text-label-md">+</button>
+              </div>
+              <button type="button" data-crem="${idx}" aria-label="Remove item" class="text-error hover:opacity-80">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-cinc]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-cinc'));
+          cart[i].qty += 1;
+          safeSet('fm_cart', cart);
+          renderCart();
+          renderProducts();
+        }));
+        list.querySelectorAll('[data-cdec]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-cdec'));
+          cart[i].qty -= 1;
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          safeSet('fm_cart', cart);
+          renderCart();
+          renderProducts();
+        }));
+        list.querySelectorAll('[data-crem]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-crem'));
+          cart.splice(i, 1);
+          safeSet('fm_cart', cart);
+          renderCart();
+          renderProducts();
+        }));
+
+        const bill = computeBill();
+        document.getElementById('bill-subtotal').textContent = `₹${bill.subtotal}`;
+        document.getElementById('bill-delivery').textContent = bill.delivery === 0 ? 'FREE' : `₹${bill.delivery}`;
+        document.getElementById('bill-packing').textContent = `₹${bill.packing}`;
+        const discRow = document.getElementById('bill-discount-row');
+        if (bill.discount > 0) {
+          discRow.classList.remove('hidden');
+          document.getElementById('bill-discount').textContent = `-₹${bill.discount}`;
+        } else {
+          discRow.classList.add('hidden');
+        }
+        document.getElementById('bill-total').textContent = `₹${bill.total}`;
+        document.getElementById('btn-proceed-checkout').textContent = `Buy Now & Proceed to Payment — ₹${bill.total}`;
+        if (stickyBar) {
+          stickyBar.classList.remove('hidden');
+          document.getElementById('sticky-cart-summary').textContent = `${count} ${count === 1 ? 'Item' : 'Items'} • ₹${bill.total}`;
+        }
+      }
+
+      function applyCouponCode(rawCode) {
+        const code = (rawCode || '').trim().toUpperCase();
+        const fb = document.getElementById('coupon-feedback');
+        fb.classList.remove('hidden', 'text-primary', 'text-error');
+
+        if (!code) {
+          fb.textContent = 'Please enter a coupon code.';
+          fb.classList.add('text-error');
+          return;
+        }
+
+        const coupons = getCoupons();
+        const found = coupons.find(c => c.code.toUpperCase() === code && c.active);
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        if (!found) {
+          appliedCoupon = null;
+          safeSet('fm_applied_coupon', null);
+          fb.textContent = 'Invalid Coupon. Try MUSH20, FIRST10, or FRESH50.';
+          fb.classList.add('text-error');
+        } else if (subtotal < (found.minOrder || 0)) {
+          appliedCoupon = null;
+          safeSet('fm_applied_coupon', null);
+          fb.textContent = `Minimum order ₹${found.minOrder} required for ${found.code}.`;
+          fb.classList.add('text-error');
+        } else {
+          appliedCoupon = found;
+          safeSet('fm_applied_coupon', found);
+          fb.textContent = `Coupon Applied: ${found.code} (${found.type === 'percent' ? found.value + '% off' : '₹' + found.value + ' off'})`;
+          fb.classList.add('text-primary');
+          showToast(`Coupon ${found.code} applied!`);
+        }
+        renderCart();
+      }
+
+      function openTrackingModal(order) {
+        if (!order) {
+          const orders = safeGet('fm_orders', []);
+          order = orders[0];
+        }
+        if (!order) {
+          showToast('No active orders yet. Place an order first!');
+          return;
+        }
+        document.getElementById('track-order-id').textContent = order.id;
+        document.getElementById('track-total').textContent = `₹${order.total}`;
+        document.getElementById('track-eta').textContent = order.slot;
+
+        if (order.status === 'Rejected' || order.status === 'Cancelled') {
+          document.getElementById('track-steps').innerHTML = `
+            <div class="rounded-md bg-error-container p-3 text-body-md text-error font-medium">
+              Order ${order.status} by Tashya Mushroom Store. If paid online, refund will be processed in 2–3 business days.
+            </div>
+          `;
+        } else {
+          const steps = ['Order Placed', 'Accepted', 'Packing', 'Out for Delivery', 'Delivered'];
+          const currentIdx = Math.max(0, steps.indexOf(order.status));
+          document.getElementById('track-steps').innerHTML = steps.map((step, idx) => {
+            const done = idx <= currentIdx;
+            return `
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center text-label-md ${done ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'}">${done ? '✓' : idx + 1}</span>
+                <span class="text-body-md ${done ? 'font-semibold text-on-surface' : 'text-on-surface-variant'}">${step}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        document.getElementById('tracking-modal').classList.remove('hidden');
+      }
+
+      // Event Listeners
+      document.getElementById('search-input').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        activeCategory = 'All';
+        searchQuery = '';
+        document.getElementById('search-input').value = '';
+        renderCategories();
+        renderProducts();
+      });
+
+      document.getElementById('btn-close-prod-modal').addEventListener('click', () => {
+        document.getElementById('product-modal').classList.add('hidden');
+      });
+
+      function openCheckoutDirectly() {
+        document.getElementById('drawer-cart-view').classList.add('hidden');
+        document.getElementById('drawer-checkout-view').classList.remove('hidden');
+        document.getElementById('drawer-title').textContent = 'Fast Checkout';
+        updatePayButtonLabel();
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+      }
+
+      function updatePayButtonLabel() {
+        const bill = computeBill();
+        const settings = getSettings();
+        const mName = settings.merchantName || 'Tashya Mushroom Farms';
+        const mUpi = settings.merchantUpi || 'tashyamushroom@okaxis';
+        const method = document.querySelector('input[name="payment"]:checked')?.value || 'Razorpay';
+        const btn = document.getElementById('btn-place-order');
+        if (method === 'COD') {
+          btn.textContent = `Place COD Order — ₹${bill.total}`;
+        } else {
+          btn.textContent = settings.razorpayKeyId
+            ? `Pay ₹${bill.total} via Razorpay`
+            : `Pay ₹${bill.total} (Demo Payment)`;
+        }
+
+        const deepLink = document.getElementById('btn-upi-deeplink');
+        const deepLabel = document.getElementById('upi-deeplink-label');
+        if (deepLink && deepLabel) {
+          deepLink.href = `upi://pay?pa=${encodeURIComponent(mUpi)}&pn=${encodeURIComponent(mName)}&am=${bill.total}&cu=INR`;
+          deepLabel.textContent = `Open UPI App to Pay ₹${bill.total}`;
+        }
+      }
+
+      document.getElementById('btn-copy-upi').addEventListener('click', () => {
+        const upi = document.getElementById('pay-merchant-upi').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(upi).catch(() => {});
+        }
+        showToast(`Copied UPI ID: ${upi}`);
+      });
+
+      document.querySelectorAll('input[name="payment"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const val = radio.value;
+          document.getElementById('pay-panel-upi').classList.toggle('hidden', val !== 'Razorpay');
+          document.getElementById('pay-panel-cod').classList.toggle('hidden', val !== 'COD');
+          updatePayButtonLabel();
+        });
+      });
+
+      document.getElementById('btn-modal-add').addEventListener('click', () => {
+        if (!activeModalProduct) return;
+        const baseMult = getMultiplier(activeModalProduct.weight);
+        const selMult = getMultiplier(modalWeight);
+        const calcPrice = Math.round((activeModalProduct.price / baseMult) * selMult);
+        updateCart(activeModalProduct, modalWeight, 1, calcPrice);
+        document.getElementById('product-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-modal-buy').addEventListener('click', () => {
+        if (!activeModalProduct) return;
+        const baseMult = getMultiplier(activeModalProduct.weight);
+        const selMult = getMultiplier(modalWeight);
+        const calcPrice = Math.round((activeModalProduct.price / baseMult) * selMult);
+        updateCart(activeModalProduct, modalWeight, 1, calcPrice);
+        document.getElementById('product-modal').classList.add('hidden');
+        openCheckoutDirectly();
+      });
+
+      document.getElementById('btn-open-cart').addEventListener('click', () => {
+        document.getElementById('drawer-cart-view').classList.remove('hidden');
+        document.getElementById('drawer-checkout-view').classList.add('hidden');
+        document.getElementById('drawer-title').textContent = 'Your Tashya Mushroom Cart';
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-sticky-view-cart').addEventListener('click', () => {
+        document.getElementById('drawer-cart-view').classList.remove('hidden');
+        document.getElementById('drawer-checkout-view').classList.add('hidden');
+        document.getElementById('drawer-title').textContent = 'Your Tashya Mushroom Cart';
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-sticky-buy-now').addEventListener('click', openCheckoutDirectly);
+
+      document.getElementById('btn-close-cart').addEventListener('click', () => {
+        document.getElementById('cart-backdrop').classList.add('hidden');
+      });
+
+      document.getElementById('btn-apply-coupon').addEventListener('click', () => {
+        applyCouponCode(document.getElementById('coupon-input').value);
+      });
+
+      document.getElementById('btn-apply-mush20').addEventListener('click', () => {
+        document.getElementById('coupon-input').value = 'MUSH20';
+        applyCouponCode('MUSH20');
+        document.getElementById('cart-backdrop').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-hero-coupon').addEventListener('click', () => {
+        document.getElementById('coupon-input').value = 'MUSH20';
+        applyCouponCode('MUSH20');
+      });
+
+      document.getElementById('btn-proceed-checkout').addEventListener('click', openCheckoutDirectly);
+
+      document.getElementById('btn-back-to-cart').addEventListener('click', () => {
+        document.getElementById('drawer-checkout-view').classList.add('hidden');
+        document.getElementById('drawer-cart-view').classList.remove('hidden');
+        document.getElementById('drawer-title').textContent = 'Your Tashya Mushroom Cart';
+      });
+
+      function finalizeOrder(name, phone, address, slot, paymentLabel, bill) {
+        const newOrder = {
+          id: 'TM-' + Math.floor(10000 + Math.random() * 89999),
+          customerName: name,
+          phone,
+          address,
+          slot,
+          payment: paymentLabel,
+          items: [...cart],
+          total: bill.total,
+          status: 'Order Placed',
+          createdAt: new Date().toLocaleString()
+        };
+
+        const orders = safeGet('fm_orders', []);
+        orders.unshift(newOrder);
+        safeSet('fm_orders', orders);
+
+        // Deduct stock
+        const prods = getProducts();
+        cart.forEach(c => {
+          const p = prods.find(x => x.id === c.id);
+          if (p) p.stock = Math.max(0, Number(p.stock) - c.qty);
+        });
+        safeSet('fm_products', prods);
+
+        cart = [];
+        appliedCoupon = null;
+        safeSet('fm_cart', []);
+        safeSet('fm_applied_coupon', null);
+        renderCart();
+        renderProducts();
+
+        document.getElementById('cart-backdrop').classList.add('hidden');
+        openTrackingModal(newOrder);
+      }
+
+      document.getElementById('drawer-checkout-view').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('chk-name').value.trim();
+        const phone = document.getElementById('chk-phone').value.trim();
+        const address = document.getElementById('chk-address').value.trim();
+        const slot = document.getElementById('chk-slot').value;
+        const payment = document.querySelector('input[name="payment"]:checked').value;
+
+        let valid = true;
+        document.getElementById('err-name').classList.toggle('hidden', name.length > 0);
+        if (!name) valid = false;
+
+        const phoneOk = /^\d{10}$/.test(phone);
+        document.getElementById('err-phone').classList.toggle('hidden', phoneOk);
+        if (!phoneOk) valid = false;
+
+        document.getElementById('err-address').classList.toggle('hidden', address.length > 0);
+        if (!address) valid = false;
+
+        if (!valid) return;
+
+        const bill = computeBill();
+        const settings = getSettings();
+
+        if (payment === 'Razorpay') {
+          if (settings.razorpayKeyId && typeof window.Razorpay === 'function') {
+            const rzp = new window.Razorpay({
+              key: settings.razorpayKeyId,
+              amount: bill.total * 100,
+              currency: 'INR',
+              name: settings.merchantName || 'Tashya Mushroom Farms',
+              description: 'Fresh Mushroom Order',
+              prefill: { name, contact: phone },
+              handler: function (resp) {
+                finalizeOrder(name, phone, address, slot, `Razorpay (${resp.razorpay_payment_id})`, bill);
+              }
+            });
+            rzp.open();
+            return;
+          }
+          showToast('Demo Payment successful!');
+          finalizeOrder(name, phone, address, slot, 'Razorpay (Demo Paid)', bill);
+          return;
+        }
+
+        finalizeOrder(name, phone, address, slot, 'COD', bill);
+      });
+
+      document.getElementById('btn-track-order').addEventListener('click', () => openTrackingModal(null));
+      document.getElementById('btn-close-tracking').addEventListener('click', () => document.getElementById('tracking-modal').classList.add('hidden'));
+      document.getElementById('btn-continue-shopping').addEventListener('click', () => document.getElementById('tracking-modal').classList.add('hidden'));
+
+      let generatedOtp = '';
+      let pendingAuth = null;
+
+      document.getElementById('btn-otp-login').addEventListener('click', () => {
+        document.getElementById('otp-step-1').classList.remove('hidden');
+        document.getElementById('otp-step-2').classList.add('hidden');
+        document.getElementById('otp-err-1').classList.add('hidden');
+        document.getElementById('otp-err-2').classList.add('hidden');
+        document.getElementById('otp-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-otp').addEventListener('click', () => document.getElementById('otp-modal').classList.add('hidden'));
+      document.getElementById('btn-otp-back').addEventListener('click', () => {
+        document.getElementById('otp-step-2').classList.add('hidden');
+        document.getElementById('otp-step-1').classList.remove('hidden');
+      });
+
+      function generateAndShowOtp() {
+        const settings = getSettings();
+        generatedOtp = settings.firebaseApiKey
+          ? String(Math.floor(100000 + Math.random() * 900000))
+          : '123456';
+        document.getElementById('otp-sent-to').textContent = pendingAuth.identifier;
+        document.getElementById('otp-demo-code').textContent = settings.firebaseApiKey
+          ? generatedOtp
+          : '123456 (Demo Mode — No Firebase Key)';
+        document.getElementById('otp-code-input').value = '';
+        document.getElementById('otp-err-2').classList.add('hidden');
+        document.getElementById('otp-step-1').classList.add('hidden');
+        document.getElementById('otp-step-2').classList.remove('hidden');
+        showToast(settings.firebaseApiKey ? 'Firebase OTP sent: ' + generatedOtp : 'Demo OTP: 123456');
+      }
+
+      document.getElementById('btn-send-otp').addEventListener('click', () => {
+        const name = document.getElementById('otp-name').value.trim();
+        const idVal = document.getElementById('otp-identifier').value.trim();
+        const err1 = document.getElementById('otp-err-1');
+        err1.classList.add('hidden');
+
+        const isPhone = /^\d{10}$/.test(idVal);
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idVal);
+
+        if (!isPhone && !isEmail) {
+          err1.textContent = 'Enter a valid 10-digit mobile number or email ID.';
+          err1.classList.remove('hidden');
+          return;
+        }
+        if (idVal.toLowerCase() === 'admin@tashyamushroom.com' || idVal.toLowerCase() === 'admin@freshmush.com') {
+          err1.textContent = 'Admin accounts cannot sign in on the customer portal.';
+          err1.classList.remove('hidden');
+          return;
+        }
+
+        pendingAuth = { name: name || 'Customer', identifier: idVal, isPhone };
+        generateAndShowOtp();
+      });
+
+      document.getElementById('btn-resend-otp').addEventListener('click', () => {
+        if (pendingAuth) generateAndShowOtp();
+      });
+
+      document.getElementById('btn-verify-otp').addEventListener('click', () => {
+        const code = document.getElementById('otp-code-input').value.trim();
+        const err2 = document.getElementById('otp-err-2');
+        if (code !== generatedOtp || !pendingAuth) {
+          err2.classList.remove('hidden');
+          return;
+        }
+        err2.classList.add('hidden');
+        safeSet('fm_customer_user', pendingAuth);
+        if (pendingAuth.name && pendingAuth.name !== 'Customer') {
+          document.getElementById('chk-name').value = pendingAuth.name;
+        }
+        if (pendingAuth.isPhone) {
+          document.getElementById('chk-phone').value = pendingAuth.identifier;
+        }
+        document.getElementById('login-btn-label').textContent = pendingAuth.name !== 'Customer'
+          ? pendingAuth.name.split(' ')[0]
+          : (pendingAuth.isPhone ? pendingAuth.identifier.slice(0, 4) + '••••' : pendingAuth.identifier.split('@')[0]);
+        document.getElementById('otp-modal').classList.add('hidden');
+        showToast('OTP verified! Signed in as ' + pendingAuth.identifier);
+      });
+
+      // Live sync if Admin updates localStorage in another tab/screen
+      window.addEventListener('storage', () => {
+        applySettingsAndBanners();
+        renderProducts();
+        renderCart();
+      });
+
+      applySettingsAndBanners();
+      renderCategories();
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>
